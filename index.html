@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenRoles — Hiring Signal Intelligence · Poland &amp; DACH</title>
+  <meta name="description" content="OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily, surfacing hard-to-fill roles stuck open for 30+ days.">
+  <link rel="canonical" href="https://openroles.software/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://openroles.software/">
+  <meta property="og:title" content="OpenRoles — Hard-to-fill roles, tracked directly at the ATS source.">
+  <meta property="og:description" content="Daily ATS snapshots across 140+ tech companies in Poland &amp; DACH. Anti-ghost-job filtering built for boutique recruitment agencies.">
+  <meta name="theme-color" content="#F7F8FA">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Cpath d='M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z' fill='%23F7F8FA'/%3E%3Crect x='17' y='14' width='6' height='4' fill='%233B82F6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F7F8FA;
+      --bg-surface: #FFFFFF;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #526071;
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --container-max: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: light;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Architectural shell */
+    .shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 32px;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Language switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+      line-height: 1.2;
+      min-width: 40px;
+      min-height: 32px;
+      text-align: center;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Main stage */
+    .main {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 44px 0 36px;
+      gap: 44px;
+    }
+
+    .hero {
+      max-width: 780px;
+    }
+
+    .signal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      letter-spacing: -0.005em;
+    }
+
+    .signal-square {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .headline {
+      margin: 0 0 20px;
+      font-size: clamp(1.95rem, 3.35vw, 2.95rem);
+      font-weight: 600;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      margin: 0 0 28px;
+      max-width: 66ch;
+      font-size: clamp(0.975rem, 1.15vw, 1.0625rem);
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      overflow-wrap: break-word;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 18px;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--ink-primary);
+      transition: background-color 140ms ease, border-color 140ms ease;
+      line-height: 1.3;
+      touch-action: manipulation;
+    }
+
+    .cta-primary:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .cta-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 124px;
+      min-height: 44px;
+      padding: 10px 14px;
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+      line-height: 1.3;
+    }
+
+    .cta-copy:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    .cta-copy.is-copied {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .cta-copy .icon-check,
+    .cta-copy.is-copied .icon-copy {
+      display: none;
+    }
+
+    .cta-copy.is-copied .icon-check {
+      display: block;
+    }
+
+    /* 3-Column structural ledger */
+    .ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .ledger-item {
+      padding: 26px 28px 6px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ledger-item + .ledger-item {
+      padding-left: 28px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .ledger-item:last-child {
+      padding-right: 0;
+    }
+
+    .ledger-rule {
+      width: 20px;
+      height: 2px;
+      background-color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .ledger-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .ledger-body {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      overflow-wrap: break-word;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 18px 0;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      margin: 0;
+    }
+
+    .footer-email {
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: color 120ms ease;
+    }
+
+    .footer-email:hover {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Single subtle entrance */
+    @media (prefers-reduced-motion: no-preference) {
+      .main {
+        animation: pageReveal 280ms ease-out both;
+      }
+
+      @keyframes pageReveal {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    /* Tablet & Mobile */
+    @media (max-width: 960px) {
+      .shell {
+        border-left: 0;
+        border-right: 0;
+      }
+
+      .ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-item {
+        padding: 22px 0;
+      }
+
+      .ledger-item + .ledger-item {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .ledger-item:last-child {
+        padding-bottom: 4px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .shell {
+        padding: 0 20px;
+      }
+
+      .topbar {
+        padding: 16px 0;
+      }
+
+      .lang-btn {
+        min-height: 36px;
+        min-width: 42px;
+      }
+
+      .main {
+        padding: 28px 0 24px;
+        gap: 32px;
+        justify-content: flex-start;
+      }
+
+      .signal-badge {
+        margin-bottom: 14px;
+        font-size: 13px;
+      }
+
+      .headline {
+        margin-bottom: 16px;
+        font-size: 1.85rem;
+        line-height: 1.13;
+      }
+
+      .subtitle {
+        margin-bottom: 22px;
+        font-size: 0.96rem;
+        line-height: 1.58;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-primary,
+      .cta-copy {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .footer {
+        padding: 16px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="OpenRoles">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#0F172A"/>
+          <path d="M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z" fill="#F7F8FA"/>
+          <rect x="17" y="14" width="6" height="4" fill="#3B82F6"/>
+        </svg>
+        <span>OpenRoles</span>
+      </a>
+
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
+        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero" aria-labelledby="hero-heading">
+        <p class="signal-badge">
+          <span class="signal-square" aria-hidden="true"></span>
+          <span id="i18n-badge">Hiring Signal Intelligence · Poland &amp; DACH</span>
+        </p>
+
+        <h1 class="headline" id="hero-heading">Hard-to-fill roles, tracked directly at the ATS source.</h1>
+
+        <p class="subtitle" id="i18n-subtitle">OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily. We surface engineering, B2B sales, and finance roles stuck open for 30+ days—filtering out dead ghost jobs and generic talent pools so boutique agencies see where hiring pain is real.</p>
+
+        <div class="actions">
+          <a class="cta-primary" id="i18n-cta" href="mailto:piotr@openroles.software">Contact · piotr@openroles.software</a>
+
+          <button type="button" class="cta-copy" id="copy-btn" aria-label="Copy email address piotr@openroles.software">
+            <svg class="icon-sm icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="5.5" y="5.5" width="8" height="8" rx="1.25" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M3.5 10.5H3a1.25 1.25 0 0 1-1.25-1.25V3A1.25 1.25 0 0 1 3 1.75h6.25A1.25 1.25 0 0 1 10.5 3v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-sm icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="copy-label">Copy</span>
+          </button>
+          <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="ledger" aria-label="Product capabilities">
+        <article class="ledger-item">
+          <div class="ledger-rule" aria-hidden="true"></div>
+          <h2 class="ledger-title" id="i18n-p1-title">Direct ATS snapshots</h2>
+          <p class="ledger-body" id="i18n-p1-body">Daily checks straight from Greenhouse, Ashby, Personio, and Traffit—no job board lag.</p>
+        </article>
+
+        <article class="ledger-item">
+          <div class="ledger-rule" aria-hidden="true"></div>
+          <h2 class="ledger-title" id="i18n-p2-title">Anti-ghost-job filtering</h2>
+          <p class="ledger-body" id="i18n-p2-body">Separating genuinely stalled searches (30–150 days) from evergreen listings and abandoned posts.</p>
+        </article>
+
+        <article class="ledger-item">
+          <div class="ledger-rule" aria-hidden="true"></div>
+          <h2 class="ledger-title" id="i18n-p3-title">Built for boutique agencies</h2>
+          <p class="ledger-body" id="i18n-p3-body">Concise hiring context (days open, team, active role count) ready for focused outreach.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-copy">© 2026 OpenRoles · <a class="footer-email" href="mailto:piotr@openroles.software">piotr@openroles.software</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const EMAIL = "piotr@openroles.software";
+
+      const CONTENT = {
+        en: {
+          title: "OpenRoles — Hiring Signal Intelligence · Poland & DACH",
+          description: "OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily, surfacing hard-to-fill roles stuck open for 30+ days.",
+          badge: "Hiring Signal Intelligence · Poland & DACH",
+          headline: "Hard-to-fill roles, tracked directly at the ATS source.",
+          subtitle: "OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily. We surface engineering, B2B sales, and finance roles stuck open for 30+ days—filtering out dead ghost jobs and generic talent pools so boutique agencies see where hiring pain is real.",
+          points: [
+            {
+              title: "Direct ATS snapshots",
+              body: "Daily checks straight from Greenhouse, Ashby, Personio, and Traffit—no job board lag."
+            },
+            {
+              title: "Anti-ghost-job filtering",
+              body: "Separating genuinely stalled searches (30–150 days) from evergreen listings and abandoned posts."
+            },
+            {
+              title: "Built for boutique agencies",
+              body: "Concise hiring context (days open, team, active role count) ready for focused outreach."
+            }
+          ],
+          cta: "Contact · piotr@openroles.software",
+          copyIdle: "Copy",
+          copyDone: "Copied",
+          copyAria: "Copy email address piotr@openroles.software"
+        },
+        pl: {
+          title: "OpenRoles — Hiring Signal Intelligence · Polska i DACH",
+          description: "OpenRoles codziennie monitoruje publiczne tablice ATS ponad 140 firm technologicznych w Polsce i regionie DACH, wyłapując role otwarte od ponad 30 dni.",
+          badge: "Hiring Signal Intelligence · Polska i DACH",
+          headline: "Trudne do zamknięcia rekrutacje, śledzone u źródła w ATS.",
+          subtitle: "OpenRoles codziennie monitoruje publiczne tablice ATS ponad 140 firm technologicznych w Polsce i regionie DACH. Wyłapujemy role w engineeringu, sprzedaży B2B i finansach otwarte od ponad 30 dni — odfiltrowując martwe ghost jobs i ogólne bazy CV, żeby butikowe agencje widziały realny ból rekrutacyjny.",
+          points: [
+            {
+              title: "Bezpośrednie migawki z ATS",
+              body: "Codzienny odczyt prosto z Greenhouse, Ashby, Personio i Traffit — bez opóźnień portali ogłoszeniowych."
+            },
+            {
+              title: "Filtrowanie ghost jobs",
+              body: "Oddzielamy realnie zablokowane rekrutacje (30–150 dni) od całorocznych ogłoszeń i porzuconych ofert."
+            },
+            {
+              title: "Pod butikowe agencje",
+              body: "Konkretny kontekst przy każdej roli (czas otwarcia, dział, liczba aktywnych wakatów) gotowy pod celowany outreach."
+            }
+          ],
+          cta: "Kontakt · piotr@openroles.software",
+          copyIdle: "Kopiuj",
+          copyDone: "Skopiowano",
+          copyAria: "Skopiuj adres e-mail piotr@openroles.software"
+        },
+        de: {
+          title: "OpenRoles — Hiring Signal Intelligence · Polen & DACH",
+          description: "OpenRoles überwacht täglich öffentliche ATS-Karriereseiten von über 140 Tech-Unternehmen in Polen und der DACH-Region für Boutique-Personalberatungen.",
+          badge: "Hiring Signal Intelligence · Polen & DACH",
+          headline: "Schwer zu besetzende Rollen – direkt an der ATS-Quelle erkannt.",
+          subtitle: "OpenRoles überwacht täglich öffentliche ATS-Karriereseiten von über 140 Tech-Unternehmen in Polen und der DACH-Region. Wir identifizieren Positionen in Engineering, B2B Sales und Finance, die seit über 30 Tagen offen sind – bereinigt um Ghost Jobs und allgemeine Talentpools, damit Boutique-Personalberatungen echten Besetzungsdruck sofort erkennen.",
+          points: [
+            {
+              title: "Direkte ATS-Snapshots",
+              body: "Tägliche Abfragen direkt aus Greenhouse, Ashby, Personio und Traffit – ohne Verzögerung klassischer Jobbörsen."
+            },
+            {
+              title: "Anti-Ghost-Job-Filter",
+              body: "Klare Trennung zwischen wirklich stockenden Suchen (30–150 Tage) und Daueranzeigen oder verwaisten Stellen."
+            },
+            {
+              title: "Für Boutique-Agenturen gemacht",
+              body: "Kompakter Kontext pro Stelle (Laufzeit, Team, aktive Vakanzen) – direkt nutzbar für gezielte Ansprache."
+            }
+          ],
+          cta: "Kontakt · piotr@openroles.software",
+          copyIdle: "Kopieren",
+          copyDone: "Kopiert",
+          copyAria: "E-Mail-Adresse piotr@openroles.software kopieren"
+        }
+      };
+
+      let currentLang = "en";
+      let copyTimer = null;
+
+      const els = {
+        metaDesc: document.querySelector('meta[name="description"]'),
+        badge: document.getElementById("i18n-badge"),
+        headline: document.getElementById("hero-heading"),
+        subtitle: document.getElementById("i18n-subtitle"),
+        cta: document.getElementById("i18n-cta"),
+        p1Title: document.getElementById("i18n-p1-title"),
+        p1Body: document.getElementById("i18n-p1-body"),
+        p2Title: document.getElementById("i18n-p2-title"),
+        p2Body: document.getElementById("i18n-p2-body"),
+        p3Title: document.getElementById("i18n-p3-title"),
+        p3Body: document.getElementById("i18n-p3-body"),
+        copyBtn: document.getElementById("copy-btn"),
+        copyLabel: document.getElementById("copy-label"),
+        copyStatus: document.getElementById("copy-status"),
+        langBtns: document.querySelectorAll(".lang-btn")
+      };
+
+      function resetCopyState() {
+        if (copyTimer) {
+          clearTimeout(copyTimer);
+          copyTimer = null;
+        }
+        const dict = CONTENT[currentLang];
+        els.copyBtn.classList.remove("is-copied");
+        els.copyLabel.textContent = dict.copyIdle;
+        els.copyStatus.textContent = "";
+      }
+
+      function setLanguage(lang) {
+        if (!CONTENT[lang]) return;
+        currentLang = lang;
+        const dict = CONTENT[lang];
+
+        document.documentElement.lang = lang;
+        document.title = dict.title;
+        if (els.metaDesc) {
+          els.metaDesc.setAttribute("content", dict.description);
+        }
+
+        els.badge.textContent = dict.badge;
+        els.headline.textContent = dict.headline;
+        els.subtitle.textContent = dict.subtitle;
+        els.cta.textContent = dict.cta;
+        els.copyBtn.setAttribute("aria-label", dict.copyAria);
+
+        els.p1Title.textContent = dict.points[0].title;
+        els.p1Body.textContent = dict.points[0].body;
+        els.p2Title.textContent = dict.points[1].title;
+        els.p2Body.textContent = dict.points[1].body;
+        els.p3Title.textContent = dict.points[2].title;
+        els.p3Body.textContent = dict.points[2].body;
+
+        els.langBtns.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+
+        resetCopyState();
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      async function handleCopy() {
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(EMAIL);
+            copied = true;
+          } catch (_) {
+            copied = fallbackCopy(EMAIL);
+          }
+        } else {
+          copied = fallbackCopy(EMAIL);
+        }
+
+        if (!copied) return;
+
+        const dict = CONTENT[currentLang];
+        els.copyBtn.classList.add("is-copied");
+        els.copyLabel.textContent = dict.copyDone;
+        els.copyStatus.textContent = dict.copyDone;
+
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(resetCopyState, 2200);
+      }
+
+      els.langBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLanguage(btn.dataset.lang);
+        });
+      });
+
+      els.copyBtn.addEventListener("click", handleCopy);
+    })();
+  </script>
+</body>
+</html>
