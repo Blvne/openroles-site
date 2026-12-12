@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenRoles — Hiring Signal Intelligence · Poland &amp; DACH</title>
-  <meta name="description" content="OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily, surfacing hard-to-fill roles stuck open for 30+ days.">
+  <meta name="description" content="OpenRoles tracks public ATS boards across 500+ tech companies in Poland and DACH daily, surfacing genuinely stalled roles and filtering out ghost jobs.">
   <link rel="canonical" href="https://openroles.software/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://openroles.software/">
   <meta property="og:title" content="OpenRoles — Hard-to-fill roles, tracked directly at the ATS source.">
-  <meta property="og:description" content="Daily ATS snapshots across 140+ tech companies in Poland &amp; DACH. Anti-ghost-job filtering built for boutique recruitment agencies.">
+  <meta property="og:description" content="Daily ATS snapshots across 500+ tech companies in Poland &amp; DACH. Anti-ghost-job filtering built for boutique recruitment agencies.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F172A'/%3E%3Cpath d='M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z' fill='%23FAFAFA'/%3E%3Crect x='17' y='14' width='6' height='4' fill='%233B82F6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,6 @@
     :root {
       --bg-page: #FFFFFF;
       --bg-band: #F8FAFC;
-      --bg-subtle: #F1F5F9;
       --dark-bg: #0F172A;
       --dark-surface: #111827;
       --dark-recess: #0B1120;
@@ -167,22 +166,21 @@
       font-weight: 600;
     }
 
-    /* Section 1: Hero + Pillars */
+    /* Section 1: Split Hero */
     .hero-section {
-      padding: 36px 0 40px;
+      padding: 40px 0 44px;
     }
 
     .split-hero {
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      gap: 36px;
-      align-items: start;
+      gap: 40px;
+      align-items: center;
     }
 
     .hero-copy {
       display: flex;
       flex-direction: column;
-      padding-top: 4px;
     }
 
     .signal-eyebrow {
@@ -196,19 +194,19 @@
     }
 
     .headline {
-      margin: 0 0 14px;
-      font-size: clamp(1.75rem, 2.75vw, 2.35rem);
+      margin: 0 0 16px;
+      font-size: clamp(1.8rem, 2.85vw, 2.45rem);
       font-weight: 600;
-      line-height: 1.11;
+      line-height: 1.1;
       letter-spacing: -0.028em;
       color: var(--ink-primary);
       text-wrap: balance;
     }
 
     .subtitle {
-      margin: 0 0 22px;
-      max-width: 56ch;
-      font-size: 15px;
+      margin: 0 0 24px;
+      max-width: 54ch;
+      font-size: 15.25px;
       font-weight: 400;
       line-height: 1.58;
       color: var(--ink-secondary);
@@ -221,7 +219,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .cta-primary {
@@ -311,7 +309,7 @@
 
     .metric-val {
       font-family: var(--font-mono);
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--ink-primary);
@@ -438,7 +436,7 @@
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 12px;
-      padding: 11px 16px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--dark-border);
       background-color: var(--dark-bg);
     }
@@ -563,79 +561,16 @@
       font-weight: 500;
     }
 
-    .feed-footer {
-      padding: 9px 16px;
-      background-color: var(--dark-surface);
-      border-top: 1px solid var(--dark-border);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-on-dark-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Flat editorial 3-column strip (01 / 02 / 03) */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
-      margin-top: 38px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .pillar {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .pillar-head {
-      display: flex;
-      align-items: baseline;
-      gap: 9px;
-    }
-
-    .pillar-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      letter-spacing: 0.02em;
-      flex-shrink: 0;
-    }
-
-    .pillar-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.35;
-      letter-spacing: -0.015em;
-      color: var(--ink-primary);
-    }
-
-    .pillar-body {
-      margin: 0;
-      font-size: 13.75px;
-      font-weight: 400;
-      line-height: 1.56;
-      color: var(--ink-secondary);
-      overflow-wrap: break-word;
-    }
-
     /* Section 2: Coverage & Delivery Band */
     .spec-band {
       background-color: var(--bg-band);
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
-      padding: 44px 0;
+      padding: 40px 0;
     }
 
     .section-head {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .section-eyebrow {
@@ -650,7 +585,7 @@
 
     .section-title {
       margin: 0;
-      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      font-size: clamp(1.3rem, 2vw, 1.6rem);
       font-weight: 600;
       line-height: 1.2;
       letter-spacing: -0.022em;
@@ -784,7 +719,7 @@
 
     /* Section 3: Bottom Dark CTA Band + Footer */
     .closing-section {
-      padding: 36px 0 28px;
+      padding: 32px 0 24px;
     }
 
     .cta-band {
@@ -792,7 +727,7 @@
       color: var(--ink-on-dark);
       border: 1px solid var(--dark-border);
       border-radius: var(--radius-lg);
-      padding: 26px 30px;
+      padding: 24px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -807,13 +742,13 @@
     .cta-band-copy {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       max-width: 540px;
     }
 
     .cta-band-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.125rem;
       font-weight: 600;
       letter-spacing: -0.018em;
       color: #FFFFFF;
@@ -877,8 +812,8 @@
 
     /* Footer */
     .footer {
-      margin-top: 26px;
-      padding-top: 18px;
+      margin-top: 22px;
+      padding-top: 16px;
       border-top: 1px solid var(--border-hairline);
       font-size: 12.5px;
       color: var(--ink-muted);
@@ -923,17 +858,6 @@
       .spec-grid {
         grid-template-columns: 1fr;
         gap: 28px;
-      }
-
-      .hero-copy {
-        padding-top: 0;
-      }
-
-      .pillars {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        margin-top: 30px;
-        padding-top: 24px;
       }
     }
 
@@ -1006,11 +930,6 @@
         width: 100%;
       }
 
-      .feed-footer {
-        padding: 9px 12px;
-        font-size: 10.5px;
-      }
-
       .spec-band {
         padding: 32px 0;
       }
@@ -1037,7 +956,7 @@
       }
 
       .closing-section {
-        padding: 28px 0 24px;
+        padding: 26px 0 22px;
       }
 
       .cta-band {
@@ -1076,7 +995,7 @@
   </div>
 
   <main>
-    <!-- Section 1: Hero + Dark Interactive Feed + Editorial 01/02/03 -->
+    <!-- Section 1: Clean Light Hero + Dark Interactive Feed -->
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="container">
         <div class="split-hero">
@@ -1085,7 +1004,7 @@
 
             <h1 class="headline" id="hero-heading">Hard-to-fill roles, tracked directly at the ATS source.</h1>
 
-            <p class="subtitle" id="i18n-subtitle">OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily. We surface engineering, B2B sales, and finance roles stuck open for 30+ days—filtering out dead ghost jobs and generic talent pools so boutique agencies see where hiring pain is real.</p>
+            <p class="subtitle" id="i18n-subtitle">OpenRoles tracks public ATS boards across 500+ tech companies in Poland and DACH every day. We surface genuinely stalled searches straight from the source and strip out evergreen ghost jobs and talent-pool noise.</p>
 
             <div class="actions">
               <a class="cta-primary" data-i18n-cta href="mailto:piotr@openroles.software">Email piotr@openroles.software</a>
@@ -1104,7 +1023,7 @@
 
             <div class="metrics" aria-label="Key monitoring metrics">
               <div class="metric">
-                <span class="metric-val" id="i18n-m1-val">140+</span>
+                <span class="metric-val" id="i18n-m1-val">500+</span>
                 <span class="metric-label" id="i18n-m1-label">monitored companies</span>
               </div>
               <div class="metric">
@@ -1192,42 +1111,12 @@
                   </div>
                 </div>
                 <div class="feed-row-tags">
-                  <span class="ats-tag">Greenhouse</span>
+                  <span class="ats-tag">Lever</span>
                   <span class="age-badge age-noise" id="i18n-r5-age">340d · Evergreen</span>
                 </div>
               </li>
             </ul>
-
-            <div class="feed-footer">
-              <span id="i18n-feed-sources">Sources: Greenhouse · Ashby · Personio · Traffit</span>
-            </div>
           </aside>
-        </div>
-
-        <div class="pillars" aria-label="Product capabilities">
-          <article class="pillar">
-            <div class="pillar-head">
-              <span class="pillar-num" aria-hidden="true">01</span>
-              <h2 class="pillar-title" id="i18n-p1-title">Direct ATS snapshots</h2>
-            </div>
-            <p class="pillar-body" id="i18n-p1-body">Daily checks straight from Greenhouse, Ashby, Personio, and Traffit—no job board lag.</p>
-          </article>
-
-          <article class="pillar">
-            <div class="pillar-head">
-              <span class="pillar-num" aria-hidden="true">02</span>
-              <h2 class="pillar-title" id="i18n-p2-title">Anti-ghost-job filtering</h2>
-            </div>
-            <p class="pillar-body" id="i18n-p2-body">Separating genuinely stalled searches (30–150 days) from evergreen listings and abandoned posts.</p>
-          </article>
-
-          <article class="pillar">
-            <div class="pillar-head">
-              <span class="pillar-num" aria-hidden="true">03</span>
-              <h2 class="pillar-title" id="i18n-p3-title">Built for boutique agencies</h2>
-            </div>
-            <p class="pillar-body" id="i18n-p3-body">Concise hiring context (days open, team, active role count) ready for focused outreach.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -1252,15 +1141,15 @@
             </div>
             <div class="matrix-row">
               <dt class="matrix-key" id="i18n-mx3-k">ATS sources</dt>
-              <dd class="matrix-val" id="i18n-mx3-v">Greenhouse, Ashby, Personio, Traffit</dd>
+              <dd class="matrix-val" id="i18n-mx3-v">Greenhouse, Ashby, Personio, Traffit, Lever, Recruitee</dd>
             </div>
             <div class="matrix-row">
-              <dt class="matrix-key" id="i18n-mx4-k">Signal window</dt>
-              <dd class="matrix-val" id="i18n-mx4-v">30–150 days open, verified daily</dd>
+              <dt class="matrix-key" id="i18n-mx4-k">Delivery</dt>
+              <dd class="matrix-val" id="i18n-mx4-v">Weekly digest · CSV or Notion</dd>
             </div>
             <div class="matrix-row">
-              <dt class="matrix-key" id="i18n-mx5-k">Delivery</dt>
-              <dd class="matrix-val" id="i18n-mx5-v">Weekly digest / CSV or Notion export</dd>
+              <dt class="matrix-key" id="i18n-mx5-k">Custom watchlist</dt>
+              <dd class="matrix-val" id="i18n-mx5-v">On-demand monitoring of target accounts in your niche</dd>
             </div>
           </dl>
 
@@ -1342,17 +1231,17 @@
       const CONTENT = {
         en: {
           title: "OpenRoles — Hiring Signal Intelligence · Poland & DACH",
-          description: "OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily, surfacing hard-to-fill roles stuck open for 30+ days.",
+          description: "OpenRoles tracks public ATS boards across 500+ tech companies in Poland and DACH daily, surfacing genuinely stalled roles and filtering out ghost jobs.",
           badge: "Hiring Signal Intelligence · Poland & DACH",
           headline: "Hard-to-fill roles, tracked directly at the ATS source.",
-          subtitle: "OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily. We surface engineering, B2B sales, and finance roles stuck open for 30+ days—filtering out dead ghost jobs and generic talent pools so boutique agencies see where hiring pain is real.",
+          subtitle: "OpenRoles tracks public ATS boards across 500+ tech companies in Poland and DACH every day. We surface genuinely stalled searches straight from the source and strip out evergreen ghost jobs and talent-pool noise.",
           cta: "Email piotr@openroles.software",
           copyIdle: "Copy",
           copyDone: "Copied",
           copyAria: "Copy email address piotr@openroles.software",
           footerPrefix: "© 2026 OpenRoles · Built by Piotr Żuber · ",
           metrics: [
-            { val: "140+", label: "monitored companies" },
+            { val: "500+", label: "monitored companies" },
             { val: "30–150d", label: "target open window" },
             { val: "Daily", label: "ATS snapshot" }
           ],
@@ -1374,32 +1263,17 @@
             r4Age: "210d · Noise",
             r5Role: "General Application / EMEA",
             r5Meta: "SaaS Group · Vienna",
-            r5Age: "340d · Evergreen",
-            sources: "Sources: Greenhouse · Ashby · Personio · Traffit"
+            r5Age: "340d · Evergreen"
           },
-          points: [
-            {
-              title: "Direct ATS snapshots",
-              body: "Daily checks straight from Greenhouse, Ashby, Personio, and Traffit—no job board lag."
-            },
-            {
-              title: "Anti-ghost-job filtering",
-              body: "Separating genuinely stalled searches (30–150 days) from evergreen listings and abandoned posts."
-            },
-            {
-              title: "Built for boutique agencies",
-              body: "Concise hiring context (days open, team, active role count) ready for focused outreach."
-            }
-          ],
           spec: {
             eyebrow: "Coverage & Delivery",
             title: "What each signal delivers",
             rows: [
               { k: "Regions", v: "Poland, Germany, Austria, Switzerland" },
               { k: "Tracked verticals", v: "Engineering, B2B Sales, Finance" },
-              { k: "ATS sources", v: "Greenhouse, Ashby, Personio, Traffit" },
-              { k: "Signal window", v: "30–150 days open, verified daily" },
-              { k: "Delivery", v: "Weekly digest / CSV or Notion export" }
+              { k: "ATS sources", v: "Greenhouse, Ashby, Personio, Traffit, Lever, Recruitee" },
+              { k: "Delivery", v: "Weekly digest · CSV or Notion" },
+              { k: "Custom watchlist", v: "On-demand monitoring of target accounts in your niche" }
             ],
             recTitle: "Sample Record Breakdown",
             recPass: "passed",
@@ -1412,17 +1286,17 @@
         },
         pl: {
           title: "OpenRoles — Hiring Signal Intelligence · Polska i DACH",
-          description: "OpenRoles codziennie monitoruje publiczne tablice ATS ponad 140 firm technologicznych w Polsce i regionie DACH, wyłapując role otwarte od ponad 30 dni.",
+          description: "OpenRoles codziennie monitoruje publiczne tablice ATS ponad 500 firm technologicznych w Polsce i DACH, wyłapując zablokowane rekrutacje bez ghost jobs.",
           badge: "Hiring Signal Intelligence · Polska i DACH",
           headline: "Trudne do zamknięcia rekrutacje, śledzone u źródła w ATS.",
-          subtitle: "OpenRoles codziennie monitoruje publiczne tablice ATS ponad 140 firm technologicznych w Polsce i regionie DACH. Wyłapujemy role w engineeringu, sprzedaży B2B i finansach otwarte od ponad 30 dni — odfiltrowując martwe ghost jobs i ogólne bazy CV, żeby butikowe agencje widziały realny ból rekrutacyjny.",
+          subtitle: "OpenRoles codziennie monitoruje publiczne tablice ATS ponad 500 firm technologicznych w Polsce i regionie DACH. Wyłapujemy realnie zablokowane rekrutacje prosto u źródła i odcinamy całoroczne ghost jobs oraz szum ogólnych baz CV.",
           cta: "Napisz: piotr@openroles.software",
           copyIdle: "Kopiuj",
           copyDone: "Skopiowano",
           copyAria: "Skopiuj adres e-mail piotr@openroles.software",
           footerPrefix: "© 2026 OpenRoles · Twórca: Piotr Żuber · ",
           metrics: [
-            { val: "140+", label: "monitorowanych firm" },
+            { val: "500+", label: "monitorowanych firm" },
             { val: "30–150 dni", label: "okno starzenia" },
             { val: "Codziennie", label: "zrzut z ATS" }
           ],
@@ -1444,32 +1318,17 @@
             r4Age: "210 dni · Szum",
             r5Role: "Aplikacja ogólna / EMEA",
             r5Meta: "SaaS Group · Wiedeń",
-            r5Age: "340 dni · Evergreen",
-            sources: "Źródła: Greenhouse · Ashby · Personio · Traffit"
+            r5Age: "340 dni · Evergreen"
           },
-          points: [
-            {
-              title: "Bezpośrednie migawki z ATS",
-              body: "Codzienny odczyt prosto z Greenhouse, Ashby, Personio i Traffit — bez opóźnień portali ogłoszeniowych."
-            },
-            {
-              title: "Filtrowanie ghost jobs",
-              body: "Oddzielamy realnie zablokowane rekrutacje (30–150 dni) od całorocznych ogłoszeń i porzuconych ofert."
-            },
-            {
-              title: "Pod butikowe agencje",
-              body: "Konkretny kontekst przy każdej roli (czas otwarcia, dział, liczba aktywnych wakatów) gotowy pod celowany outreach."
-            }
-          ],
           spec: {
             eyebrow: "Zakres i dostawa",
             title: "Co zawiera każdy sygnał",
             rows: [
               { k: "Regiony", v: "Polska, Niemcy, Austria, Szwajcaria" },
               { k: "Monitorowane działy", v: "Engineering, Sprzedaż B2B, Finanse" },
-              { k: "Źródła ATS", v: "Greenhouse, Ashby, Personio, Traffit" },
-              { k: "Okno sygnału", v: "30–150 dni otwarcia, weryfikowane codziennie" },
-              { k: "Dostawa", v: "Cotygodniowy raport / eksport CSV lub Notion" }
+              { k: "Źródła ATS", v: "Greenhouse, Ashby, Personio, Traffit, Lever, Recruitee" },
+              { k: "Dostawa", v: "Cotygodniowy raport · CSV lub Notion" },
+              { k: "Własna lista firm", v: "Możliwość dodania firm z Twojej niszy na życzenie" }
             ],
             recTitle: "Podgląd pojedynczego rekordu",
             recPass: "passed",
@@ -1482,17 +1341,17 @@
         },
         de: {
           title: "OpenRoles — Hiring Signal Intelligence · Polen & DACH",
-          description: "OpenRoles überwacht täglich öffentliche ATS-Karriereseiten von über 140 Tech-Unternehmen in Polen und der DACH-Region für Boutique-Personalberatungen.",
+          description: "OpenRoles überwacht täglich öffentliche ATS-Karriereseiten von über 500 Tech-Unternehmen in Polen und der DACH-Region ohne Ghost-Job-Rauschen.",
           badge: "Hiring Signal Intelligence · Polen & DACH",
           headline: "Schwer zu besetzende Rollen – direkt an der ATS-Quelle erkannt.",
-          subtitle: "OpenRoles überwacht täglich öffentliche ATS-Karriereseiten von über 140 Tech-Unternehmen in Polen und der DACH-Region. Wir identifizieren Positionen in Engineering, B2B Sales und Finance, die seit über 30 Tagen offen sind – bereinigt um Ghost Jobs und allgemeine Talentpools, damit Boutique-Personalberatungen echten Besetzungsdruck sofort erkennen.",
+          subtitle: "OpenRoles überwacht täglich öffentliche ATS-Karriereseiten von über 500 Tech-Unternehmen in Polen und der DACH-Region. Wir erkennen wirklich stockende Suchen direkt an der Quelle und filtern Daueranzeigen sowie Talentpool-Rauschen heraus.",
           cta: "E-Mail: piotr@openroles.software",
           copyIdle: "Kopieren",
           copyDone: "Kopiert",
           copyAria: "E-Mail-Adresse piotr@openroles.software kopieren",
           footerPrefix: "© 2026 OpenRoles · Entwickelt von Piotr Żuber · ",
           metrics: [
-            { val: "140+", label: "überwachte Firmen" },
+            { val: "500+", label: "überwachte Firmen" },
             { val: "30–150T", label: "Ziel-Laufzeit" },
             { val: "Täglich", label: "ATS-Sync" }
           ],
@@ -1514,32 +1373,17 @@
             r4Age: "210T · Rauschen",
             r5Role: "Allgemeine Bewerbung / EMEA",
             r5Meta: "SaaS Group · Wien",
-            r5Age: "340T · Daueranzeige",
-            sources: "Quellen: Greenhouse · Ashby · Personio · Traffit"
+            r5Age: "340T · Daueranzeige"
           },
-          points: [
-            {
-              title: "Direkte ATS-Snapshots",
-              body: "Tägliche Abfragen direkt aus Greenhouse, Ashby, Personio und Traffit – ohne Verzögerung klassischer Jobbörsen."
-            },
-            {
-              title: "Anti-Ghost-Job-Filter",
-              body: "Klare Trennung zwischen wirklich stockenden Suchen (30–150 Tage) und Daueranzeigen oder verwaisten Stellen."
-            },
-            {
-              title: "Für Boutique-Agenturen gemacht",
-              body: "Kompakter Kontext pro Stelle (Laufzeit, Team, aktive Vakanzen) – direkt nutzbar für gezielte Ansprache."
-            }
-          ],
           spec: {
             eyebrow: "Abdeckung & Lieferung",
             title: "Was jedes Signal liefert",
             rows: [
               { k: "Regionen", v: "Polen, Deutschland, Österreich, Schweiz" },
               { k: "Fokusbereiche", v: "Engineering, B2B Sales, Finance" },
-              { k: "ATS-Quellen", v: "Greenhouse, Ashby, Personio, Traffit" },
-              { k: "Zeitfenster", v: "30–150 Tage offen, täglich geprüft" },
-              { k: "Lieferformat", v: "Wöchentlicher Digest / CSV- oder Notion-Export" }
+              { k: "ATS-Quellen", v: "Greenhouse, Ashby, Personio, Traffit, Lever, Recruitee" },
+              { k: "Lieferung", v: "Wöchentlicher Digest · CSV oder Notion" },
+              { k: "Individuelle Watchlist", v: "Aufnahme Ihrer Wunschunternehmen auf Anfrage" }
             ],
             recTitle: "Beispiel-Datensatz im Detail",
             recPass: "passed",
@@ -1553,7 +1397,6 @@
       };
 
       let currentLang = "en";
-      let currentFilter = "all";
       let copyTimer = null;
 
       const els = {
@@ -1587,15 +1430,8 @@
         r5Role: document.getElementById("i18n-r5-role"),
         r5Meta: document.getElementById("i18n-r5-meta"),
         r5Age: document.getElementById("i18n-r5-age"),
-        feedSources: document.getElementById("i18n-feed-sources"),
         feedRows: document.querySelectorAll("#feed-list .feed-row"),
         filterBtns: document.querySelectorAll(".filter-btn"),
-        p1Title: document.getElementById("i18n-p1-title"),
-        p1Body: document.getElementById("i18n-p1-body"),
-        p2Title: document.getElementById("i18n-p2-title"),
-        p2Body: document.getElementById("i18n-p2-body"),
-        p3Title: document.getElementById("i18n-p3-title"),
-        p3Body: document.getElementById("i18n-p3-body"),
         specEyebrow: document.getElementById("i18n-spec-eyebrow"),
         specTitle: document.getElementById("spec-heading"),
         mxKeys: [
@@ -1623,7 +1459,6 @@
       };
 
       function applyFilter(filter) {
-        currentFilter = filter;
         els.filterBtns.forEach(function (btn) {
           btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
         });
@@ -1709,14 +1544,6 @@
         els.r5Role.textContent = dict.feed.r5Role;
         els.r5Meta.textContent = dict.feed.r5Meta;
         els.r5Age.textContent = dict.feed.r5Age;
-        els.feedSources.textContent = dict.feed.sources;
-
-        els.p1Title.textContent = dict.points[0].title;
-        els.p1Body.textContent = dict.points[0].body;
-        els.p2Title.textContent = dict.points[1].title;
-        els.p2Body.textContent = dict.points[1].body;
-        els.p3Title.textContent = dict.points[2].title;
-        els.p3Body.textContent = dict.points[2].body;
 
         els.specEyebrow.textContent = dict.spec.eyebrow;
         els.specTitle.textContent = dict.spec.title;
