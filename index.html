@@ -10,39 +10,28 @@
   <meta property="og:url" content="https://openroles.software/">
   <meta property="og:title" content="OpenRoles — Hard-to-fill roles, tracked directly at the ATS source.">
   <meta property="og:description" content="Daily ATS snapshots across 500+ tech companies in Poland &amp; DACH. Anti-ghost-job filtering built for boutique recruitment agencies.">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F172A'/%3E%3Cpath d='M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z' fill='%23FAFAFA'/%3E%3Crect x='17' y='14' width='6' height='4' fill='%233B82F6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#F7F6F2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23141413'/%3E%3Cpath d='M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z' fill='%23F7F6F2'/%3E%3Crect x='17' y='14' width='6' height='4' fill='%239A3412'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #FFFFFF;
-      --bg-band: #F8FAFC;
-      --dark-bg: #0F172A;
-      --dark-surface: #111827;
-      --dark-recess: #0B1120;
-      --dark-border: #1E293B;
-      --dark-border-strong: #334155;
-      --ink-primary: #0F172A;
-      --ink-secondary: #475569;
-      --ink-muted: #526071;
-      --ink-on-dark: #F8FAFC;
-      --ink-on-dark-muted: #94A3B8;
-      --border-hairline: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --accent: #1D4ED8;
-      --accent-soft: #EFF6FF;
-      --live-dot: #10B981;
-      --pass-ink: #047857;
-      --pass-bg: #ECFDF5;
-      --pass-border: #A7F3D0;
+      --bg-page: #F7F6F2;
+      --bg-surface: #FFFFFF;
+      --ink-primary: #141413;
+      --ink-secondary: #5C5A55;
+      --ink-muted: #78756E;
+      --ink-filtered: #9A978F;
+      --border-hairline: #E2DFD7;
+      --border-strong: #C9C5BA;
+      --accent: #9A3412;
+      --accent-hover: #7C2D12;
       --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --radius-sm: 3px;
-      --radius-md: 4px;
-      --radius-lg: 6px;
-      --container-max: 1180px;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 2px;
+      --container-max: 1200px;
     }
 
     *,
@@ -57,7 +46,6 @@
       background-color: var(--bg-page);
       color: var(--ink-primary);
       font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
     }
 
     body {
@@ -88,6 +76,11 @@
       display: none !important;
     }
 
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
     .container {
       width: 100%;
       max-width: var(--container-max);
@@ -98,7 +91,6 @@
     /* Topbar */
     .topbar-wrap {
       border-bottom: 1px solid var(--border-hairline);
-      background-color: var(--bg-page);
     }
 
     .topbar {
@@ -106,7 +98,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 16px 0;
+      padding: 18px 0;
     }
 
     .brand {
@@ -116,44 +108,37 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
       color: var(--ink-primary);
     }
 
     .brand-mark {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       display: block;
       flex-shrink: 0;
     }
 
-    /* Language switcher */
+    /* Flat underline language switcher (IBM Plex Sans, no boxed chrome) */
     .lang-switch {
       display: inline-flex;
       align-items: center;
-      padding: 2px;
-      background-color: var(--bg-band);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      gap: 2px;
+      gap: 14px;
     }
 
     .lang-btn {
       appearance: none;
       border: 0;
+      border-bottom: 2px solid transparent;
       background: transparent;
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 12px;
+      padding: 4px 2px;
+      font-size: 13px;
       font-weight: 500;
+      letter-spacing: 0.02em;
       color: var(--ink-muted);
       cursor: pointer;
-      transition: color 120ms ease, background-color 120ms ease;
       line-height: 1.2;
-      min-width: 38px;
-      min-height: 30px;
-      text-align: center;
+      transition: color 120ms ease, border-color 120ms ease;
     }
 
     .lang-btn:hover {
@@ -161,9 +146,9 @@
     }
 
     .lang-btn[aria-pressed="true"] {
-      background-color: var(--ink-primary);
-      color: #FFFFFF;
+      color: var(--ink-primary);
       font-weight: 600;
+      border-bottom-color: var(--ink-primary);
     }
 
     /* Section 1: Split Hero */
@@ -173,68 +158,69 @@
 
     .split-hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      gap: 40px;
-      align-items: center;
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+      gap: 44px;
+      align-items: start;
     }
 
     .hero-copy {
       display: flex;
       flex-direction: column;
+      padding-top: 2px;
     }
 
     .signal-eyebrow {
-      margin: 0 0 12px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+      margin: 0 0 14px;
+      font-size: 12px;
       font-weight: 500;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
     }
 
+    /* Newsreader exclusively for H1 */
     .headline {
-      margin: 0 0 16px;
-      font-size: clamp(1.8rem, 2.85vw, 2.45rem);
-      font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: -0.028em;
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.05rem, 3.25vw, 2.85rem);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: -0.02em;
       color: var(--ink-primary);
       text-wrap: balance;
     }
 
     .subtitle {
       margin: 0 0 24px;
-      max-width: 54ch;
-      font-size: 15.25px;
+      max-width: 48ch;
+      font-size: 15px;
       font-weight: 400;
-      line-height: 1.58;
+      line-height: 1.6;
       color: var(--ink-secondary);
       overflow-wrap: break-word;
     }
 
-    /* Buttons */
+    /* Actions */
     .actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .cta-primary {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 9px 16px;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 16px;
       background-color: var(--ink-primary);
       color: #FFFFFF;
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
-      letter-spacing: -0.01em;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius);
       border: 1px solid var(--ink-primary);
       transition: background-color 140ms ease, border-color 140ms ease;
       line-height: 1.3;
@@ -251,34 +237,32 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-width: 118px;
-      min-height: 42px;
-      padding: 9px 14px;
-      background-color: var(--bg-page);
-      color: var(--ink-secondary);
+      min-width: 114px;
+      min-height: 40px;
+      padding: 8px 14px;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
       font-size: 13.5px;
       font-weight: 500;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius);
       cursor: pointer;
-      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+      transition: border-color 140ms ease, color 140ms ease;
       line-height: 1.3;
     }
 
     .cta-copy:hover {
       border-color: var(--ink-primary);
-      color: var(--ink-primary);
     }
 
     .cta-copy.is-copied {
       border-color: var(--accent);
-      background-color: var(--accent-soft);
       color: var(--accent);
     }
 
     .icon-sm {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
       display: block;
     }
@@ -296,7 +280,7 @@
     .metrics {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       padding-top: 18px;
       border-top: 1px solid var(--border-hairline);
     }
@@ -308,301 +292,202 @@
     }
 
     .metric-val {
-      font-family: var(--font-mono);
       font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-weight: 500;
       color: var(--ink-primary);
+      line-height: 1.3;
     }
 
     .metric-label {
       font-size: 12.5px;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
       line-height: 1.35;
     }
 
-    /* High-Contrast Dark Interactive Sample Feed Panel */
-    .feed-panel {
-      background-color: var(--dark-bg);
-      color: var(--ink-on-dark);
-      border: 1px solid var(--dark-border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.35);
+    /* Real Editorial Data Table (zero badges, zero pills, zero shadows, zero dots) */
+    .feed-module {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0;
     }
 
-    .feed-header {
-      background-color: var(--dark-surface);
-      border-bottom: 1px solid var(--dark-border);
-      padding: 11px 16px;
+    .feed-bar {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .feed-header-top {
-      display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .feed-title-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background-color: var(--live-dot);
-      flex-shrink: 0;
-    }
-
-    .feed-title {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-on-dark);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .feed-pill {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 500;
-      color: var(--ink-on-dark-muted);
-      background-color: var(--dark-bg);
-      border: 1px solid var(--dark-border);
-      border-radius: var(--radius-sm);
-      padding: 2px 7px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Interactive Filter Bar inside dark panel */
-    .feed-filters {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      gap: 16px;
+      padding: 14px 18px 0;
+      border-bottom: 1px solid var(--border-hairline);
       flex-wrap: wrap;
     }
 
-    .filter-btn {
-      appearance: none;
-      border: 1px solid var(--dark-border);
-      background-color: transparent;
-      color: var(--ink-on-dark-muted);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      line-height: 1.25;
-      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--ink-on-dark);
-      border-color: var(--dark-border-strong);
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      background-color: #1E293B;
-      color: #FFFFFF;
-      border-color: #475569;
-      font-weight: 600;
-    }
-
-    .feed-panel :focus-visible {
-      outline-color: #60A5FA;
-    }
-
-    .feed-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .feed-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+    .feed-tabs {
+      display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--dark-border);
-      background-color: var(--dark-bg);
+      gap: 18px;
     }
 
-    .feed-row:last-child {
+    .filter-tab {
+      appearance: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      padding: 0 0 11px;
+      margin-bottom: -1px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      line-height: 1.2;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .filter-tab[aria-pressed="true"] {
+      color: var(--ink-primary);
+      font-weight: 600;
+      border-bottom-color: var(--ink-primary);
+    }
+
+    .feed-caption {
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-bottom: 11px;
+      white-space: nowrap;
+    }
+
+    .signal-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: auto;
+    }
+
+    .signal-table thead th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .signal-table thead th:first-child,
+    .signal-table tbody td:first-child {
+      padding-left: 18px;
+    }
+
+    .signal-table thead th:last-child,
+    .signal-table tbody td:last-child {
+      padding-right: 18px;
+      text-align: right;
+    }
+
+    .signal-table tbody tr {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .signal-table tbody tr:last-child {
       border-bottom: 0;
     }
 
-    .feed-row-main {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+    .signal-table tbody td {
+      padding: 13px 12px;
+      vertical-align: top;
+      font-size: 13.5px;
+      line-height: 1.38;
     }
 
-    .feed-role {
-      font-size: 13.25px;
-      font-weight: 600;
-      color: var(--ink-on-dark);
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-
-    .feed-meta-line {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .feed-meta {
-      font-size: 12px;
-      color: var(--ink-on-dark-muted);
-      line-height: 1.3;
-    }
-
-    .feed-row-tags {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .ats-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
+    .col-role {
       font-weight: 500;
-      color: #CBD5E1;
-      background-color: #1E293B;
-      border: 1px solid #334155;
-      border-radius: var(--radius-sm);
-      padding: 2px 7px;
+      color: var(--ink-primary);
+    }
+
+    .col-profile {
+      color: var(--ink-secondary);
+      font-size: 13px;
       white-space: nowrap;
     }
 
-    .age-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      padding: 2px 7px;
+    .col-ats {
+      color: var(--ink-secondary);
+      font-size: 13px;
       white-space: nowrap;
-      border: 1px solid transparent;
     }
 
-    .age-warn {
-      background-color: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.38);
-      color: #FCD34D;
+    .col-open {
+      white-space: nowrap;
+      color: var(--ink-primary);
+      font-size: 13px;
     }
 
-    .age-urgent {
-      background-color: rgba(249, 115, 22, 0.18);
-      border-color: rgba(249, 115, 22, 0.45);
-      color: #FDBA74;
-    }
-
-    /* Filtered / Noise rows on dark panel */
-    .feed-row.is-filtered {
-      background-color: var(--dark-recess);
-      opacity: 0.5;
-    }
-
-    .feed-row.is-filtered-first {
-      border-top: 1px dashed #334155;
-    }
-
-    .feed-row.is-filtered .feed-role {
-      color: #94A3B8;
+    .open-long {
+      color: var(--accent);
       font-weight: 500;
+    }
+
+    /* Filtered rows: muted ink + subtle strikethrough on role + plain Filtered text */
+    .signal-table tbody tr.is-filtered td {
+      color: var(--ink-filtered);
+    }
+
+    .signal-table tbody tr.is-filtered .col-role {
+      color: var(--ink-filtered);
+      font-weight: 400;
       text-decoration: line-through;
-      text-decoration-thickness: 1.5px;
-      text-decoration-color: #64748B;
+      text-decoration-color: var(--ink-filtered);
     }
 
-    .feed-row.is-filtered .feed-meta {
-      color: #64748B;
+    .filtered-note {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-filtered);
+      margin-left: 6px;
     }
 
-    .feed-row.is-filtered .ats-tag {
-      color: #94A3B8;
-      background-color: #111827;
-      border-color: #1E293B;
-    }
-
-    .filtered-chip {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 500;
-      color: #94A3B8;
-      background-color: #111827;
-      border: 1px solid #334155;
-      border-radius: var(--radius-sm);
-      padding: 1px 5px;
-      white-space: nowrap;
-    }
-
-    .age-noise {
-      background-color: #111827;
-      border-color: #334155;
-      color: #94A3B8;
-      font-weight: 500;
-    }
-
-    /* Section 2: Coverage & Delivery Band */
-    .spec-band {
-      background-color: var(--bg-band);
+    /* Section 2: Coverage & Delivery + Sample Record Breakdown */
+    .spec-section {
       border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 40px 0;
+      padding: 40px 0 42px;
     }
 
     .section-head {
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .section-eyebrow {
       margin: 0 0 6px;
-      font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--ink-muted);
     }
 
     .section-title {
       margin: 0;
-      font-size: clamp(1.3rem, 2vw, 1.6rem);
+      font-size: clamp(1.25rem, 1.9vw, 1.5rem);
       font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.022em;
+      line-height: 1.25;
+      letter-spacing: -0.018em;
       color: var(--ink-primary);
     }
 
     .spec-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 36px;
+      gap: 44px;
       align-items: start;
     }
 
     /* Left: Coverage Matrix */
     .matrix {
       margin: 0;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--ink-primary);
     }
 
     .matrix-row {
@@ -615,26 +500,24 @@
     }
 
     .matrix-key {
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
     }
 
     .matrix-val {
       margin: 0;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 400;
       color: var(--ink-primary);
       line-height: 1.45;
     }
 
-    /* Right: Sample Record Breakdown Card */
-    .record-card {
-      background-color: var(--bg-page);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+    /* Right: Sample Record Breakdown (flat architectural white table) */
+    .record-module {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0;
     }
 
     .record-header {
@@ -642,101 +525,75 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 16px;
-      background-color: #F1F5F9;
-      border-bottom: 1px solid var(--border-hairline);
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--ink-primary);
     }
 
     .record-title {
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--ink-primary);
     }
 
-    .record-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 500;
+    .record-format {
+      font-size: 12px;
       color: var(--ink-muted);
-      background-color: var(--bg-page);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      padding: 2px 7px;
       white-space: nowrap;
     }
 
-    .record-body {
-      margin: 0;
-      padding: 6px 16px;
+    .record-table {
+      width: 100%;
+      border-collapse: collapse;
     }
 
-    .record-row {
-      display: grid;
-      grid-template-columns: 190px minmax(0, 1fr);
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid #F1F5F9;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      align-items: center;
+    .record-table tr {
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .record-row:last-child {
+    .record-table tr:last-child {
       border-bottom: 0;
     }
 
-    .record-key {
-      color: var(--ink-muted);
+    .record-table th {
+      text-align: left;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      padding: 10px 12px 10px 18px;
+      width: 48%;
     }
 
-    .record-val {
-      margin: 0;
-      color: var(--ink-primary);
+    .record-table td {
+      text-align: right;
+      font-size: 13px;
       font-weight: 500;
+      color: var(--ink-primary);
+      padding: 10px 18px 10px 12px;
       overflow-wrap: break-word;
     }
 
-    .val-highlight {
-      color: #9A3412;
-      font-weight: 600;
-    }
-
-    .val-pass {
-      display: inline-block;
-      color: var(--pass-ink);
-      background-color: var(--pass-bg);
-      border: 1px solid var(--pass-border);
-      border-radius: var(--radius-sm);
-      padding: 1px 7px;
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-
-    .val-url {
+    .record-table td.record-val-accent {
       color: var(--accent);
     }
 
-    /* Section 3: Bottom Dark CTA Band + Footer */
+    .record-table td.record-val-muted {
+      color: var(--ink-secondary);
+      font-weight: 400;
+    }
+
+    /* Section 3: Clean Light Architectural Contact Band + Footer */
     .closing-section {
-      padding: 32px 0 24px;
+      border-top: 1px solid var(--border-hairline);
+      padding: 36px 0 28px;
     }
 
     .cta-band {
-      background-color: var(--dark-bg);
-      color: var(--ink-on-dark);
-      border: 1px solid var(--dark-border);
-      border-radius: var(--radius-lg);
-      padding: 24px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
-    }
-
-    .cta-band :focus-visible {
-      outline-color: #60A5FA;
+      padding-bottom: 32px;
     }
 
     .cta-band-copy {
@@ -748,17 +605,17 @@
 
     .cta-band-title {
       margin: 0;
-      font-size: 1.125rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      letter-spacing: -0.018em;
-      color: #FFFFFF;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
       line-height: 1.3;
     }
 
     .cta-band-sub {
       margin: 0;
-      font-size: 13.75px;
-      color: var(--ink-on-dark-muted);
+      font-size: 14px;
+      color: var(--ink-secondary);
       line-height: 1.5;
     }
 
@@ -769,51 +626,9 @@
       gap: 10px;
     }
 
-    .cta-light {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 9px 16px;
-      background-color: #FFFFFF;
-      color: var(--ink-primary);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      border-radius: var(--radius-md);
-      border: 1px solid #FFFFFF;
-      transition: background-color 140ms ease, border-color 140ms ease;
-      line-height: 1.3;
-      touch-action: manipulation;
-    }
-
-    .cta-light:hover {
-      background-color: #E2E8F0;
-      border-color: #E2E8F0;
-    }
-
-    .cta-copy-dark {
-      background-color: var(--dark-surface);
-      color: #E2E8F0;
-      border-color: var(--dark-border-strong);
-    }
-
-    .cta-copy-dark:hover {
-      border-color: #94A3B8;
-      color: #FFFFFF;
-    }
-
-    .cta-copy-dark.is-copied {
-      background-color: rgba(59, 130, 246, 0.16);
-      border-color: #60A5FA;
-      color: #93C5FD;
-    }
-
     /* Footer */
     .footer {
-      margin-top: 22px;
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid var(--border-hairline);
       font-size: 12.5px;
       color: var(--ink-muted);
@@ -853,15 +668,19 @@
     }
 
     /* Responsive */
-    @media (max-width: 1024px) {
+    @media (max-width: 1060px) {
       .split-hero,
       .spec-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 32px;
+      }
+
+      .hero-copy {
+        padding-top: 0;
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .container {
         padding: 0 16px;
       }
@@ -870,18 +689,13 @@
         padding: 14px 0;
       }
 
-      .lang-btn {
-        min-height: 34px;
-        min-width: 40px;
-      }
-
       .hero-section {
-        padding: 24px 0 28px;
+        padding: 26px 0 32px;
       }
 
       .headline {
-        font-size: 1.65rem;
-        line-height: 1.15;
+        font-size: 1.9rem;
+        line-height: 1.1;
       }
 
       .subtitle {
@@ -891,13 +705,11 @@
       .actions {
         flex-direction: column;
         align-items: stretch;
-        margin-bottom: 18px;
+        margin-bottom: 22px;
       }
 
       .cta-primary,
-      .cta-light,
       .cta-copy {
-        justify-content: center;
         width: 100%;
         min-height: 44px;
       }
@@ -908,60 +720,112 @@
       }
 
       .metric-val {
-        font-size: 14px;
+        font-size: 14.5px;
       }
 
       .metric-label {
         font-size: 11.5px;
       }
 
-      .feed-header {
-        padding: 10px 12px;
-      }
-
-      .feed-row {
-        grid-template-columns: 1fr;
+      .feed-bar {
+        padding: 12px 14px 0;
         gap: 8px;
-        padding: 11px 12px;
       }
 
-      .feed-row-tags {
-        justify-content: space-between;
+      .feed-tabs {
+        gap: 14px;
+      }
+
+      .feed-caption {
+        padding-bottom: 10px;
+      }
+
+      /* Mobile table: clean aligned 2-column grid per row, zero horizontal scroll */
+      .signal-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .signal-table,
+      .signal-table tbody {
+        display: block;
         width: 100%;
       }
 
-      .spec-band {
+      .signal-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "role open"
+          "profile ats";
+        gap: 4px 12px;
+        padding: 12px 14px;
+      }
+
+      .signal-table tbody td {
+        padding: 0 !important;
+        border: 0;
+      }
+
+      .signal-table tbody td.col-role {
+        grid-area: role;
+      }
+
+      .signal-table tbody td.col-profile {
+        grid-area: profile;
+        white-space: normal;
+        font-size: 12.5px;
+      }
+
+      .signal-table tbody td.col-ats {
+        grid-area: ats;
+        text-align: right;
+        font-size: 12.5px;
+      }
+
+      .signal-table tbody td.col-open {
+        grid-area: open;
+        text-align: right;
+        font-size: 12.5px;
+      }
+
+      .spec-section {
         padding: 32px 0;
       }
 
       .matrix-row {
         grid-template-columns: 1fr;
-        gap: 4px;
+        gap: 3px;
         padding: 11px 0;
       }
 
       .record-header {
-        padding: 10px 12px;
+        padding: 10px 14px;
       }
 
-      .record-body {
-        padding: 4px 12px;
+      .record-table th {
+        padding: 9px 8px 9px 14px;
+        font-size: 12.5px;
       }
 
-      .record-row {
-        grid-template-columns: 1fr;
-        gap: 3px;
-        padding: 8px 0;
-        font-size: 12px;
+      .record-table td {
+        padding: 9px 14px 9px 8px;
+        font-size: 12.5px;
       }
 
       .closing-section {
-        padding: 26px 0 22px;
+        padding: 28px 0 24px;
       }
 
       .cta-band {
-        padding: 20px 18px;
-        gap: 18px;
+        padding-bottom: 24px;
       }
 
       .cta-band-actions {
@@ -978,9 +842,9 @@
       <header class="topbar">
         <a class="brand" href="./" aria-label="OpenRoles">
           <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect width="32" height="32" rx="4" fill="#0F172A"/>
-            <path d="M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z" fill="#FAFAFA"/>
-            <rect x="17" y="14" width="6" height="4" fill="#3B82F6"/>
+            <rect width="32" height="32" rx="2" fill="#141413"/>
+            <path d="M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z" fill="#F7F6F2"/>
+            <rect x="17" y="14" width="6" height="4" fill="#9A3412"/>
           </svg>
           <span>OpenRoles</span>
         </a>
@@ -995,7 +859,7 @@
   </div>
 
   <main>
-    <!-- Section 1: Clean Light Hero + Dark Interactive Feed -->
+    <!-- Section 1: Swiss Editorial Split Hero + Real Data Table -->
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="container">
         <div class="split-hero">
@@ -1011,8 +875,8 @@
 
               <button type="button" class="cta-copy" data-copy-btn aria-label="Copy email address piotr@openroles.software">
                 <svg class="icon-sm icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <rect x="5.5" y="5.5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.35"/>
-                  <path d="M3.5 10.5H3a1.25 1.25 0 0 1-1.25-1.25V3A1.25 1.25 0 0 1 3 1.75h6.25A1.25 1.25 0 0 1 10.5 3v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="0.75" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
                 </svg>
                 <svg class="icon-sm icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1023,11 +887,11 @@
 
             <div class="metrics" aria-label="Key monitoring metrics">
               <div class="metric">
-                <span class="metric-val" id="i18n-m1-val">500+</span>
+                <span class="metric-val num" id="i18n-m1-val">500+</span>
                 <span class="metric-label" id="i18n-m1-label">monitored companies</span>
               </div>
               <div class="metric">
-                <span class="metric-val" id="i18n-m2-val">30–150d</span>
+                <span class="metric-val num" id="i18n-m2-val">30–150d</span>
                 <span class="metric-label" id="i18n-m2-label">target open window</span>
               </div>
               <div class="metric">
@@ -1037,92 +901,69 @@
             </div>
           </div>
 
-          <aside class="feed-panel" aria-label="Interactive sample ATS signal feed">
-            <div class="feed-header">
-              <div class="feed-header-top">
-                <div class="feed-title-wrap">
-                  <span class="live-dot" aria-hidden="true"></span>
-                  <span class="feed-title" id="i18n-feed-title">ATS Radar · Sample Feed</span>
-                </div>
-                <span class="feed-pill" id="i18n-feed-anon">Anonymized</span>
+          <div class="feed-module" aria-label="Interactive sample ATS signal table">
+            <div class="feed-bar">
+              <div class="feed-tabs" role="group" aria-label="Filter sample feed">
+                <button type="button" class="filter-tab" data-filter="all" aria-pressed="true" id="i18n-f-all">All (5)</button>
+                <button type="button" class="filter-tab" data-filter="signal" aria-pressed="false" id="i18n-f-signals">Signals (3)</button>
+                <button type="button" class="filter-tab" data-filter="filtered" aria-pressed="false" id="i18n-f-filtered">Filtered (2)</button>
               </div>
-
-              <div class="feed-filters" role="group" aria-label="Filter sample feed">
-                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" id="i18n-f-all">All (5)</button>
-                <button type="button" class="filter-btn" data-filter="signal" aria-pressed="false" id="i18n-f-signals">Signals (3)</button>
-                <button type="button" class="filter-btn" data-filter="filtered" aria-pressed="false" id="i18n-f-filtered">Filtered (2)</button>
-              </div>
+              <span class="feed-caption" id="i18n-feed-caption">Sample feed · Anonymized</span>
             </div>
 
-            <ul class="feed-list" id="feed-list">
-              <li class="feed-row" data-kind="signal">
-                <div class="feed-row-main">
-                  <span class="feed-role">Senior Backend Engineer (Go)</span>
-                  <span class="feed-meta" id="i18n-r1-meta">Series B FinTech · Berlin</span>
-                </div>
-                <div class="feed-row-tags">
-                  <span class="ats-tag">Greenhouse</span>
-                  <span class="age-badge age-warn" id="i18n-r1-age">64d open</span>
-                </div>
-              </li>
+            <table class="signal-table">
+              <thead>
+                <tr>
+                  <th scope="col" id="i18n-th-role">Role</th>
+                  <th scope="col" id="i18n-th-profile">Profile</th>
+                  <th scope="col" id="i18n-th-ats">ATS</th>
+                  <th scope="col" id="i18n-th-open">Open</th>
+                </tr>
+              </thead>
+              <tbody id="feed-tbody">
+                <tr data-kind="signal">
+                  <td class="col-role">Senior Backend Engineer (Go)</td>
+                  <td class="col-profile" id="i18n-r1-meta">Series B FinTech, Berlin</td>
+                  <td class="col-ats">Greenhouse</td>
+                  <td class="col-open"><span class="num open-long" id="i18n-r1-age">64d</span></td>
+                </tr>
 
-              <li class="feed-row" data-kind="signal">
-                <div class="feed-row-main">
-                  <span class="feed-role">Enterprise Account Executive (DACH)</span>
-                  <span class="feed-meta" id="i18n-r2-meta">B2B SaaS · Munich</span>
-                </div>
-                <div class="feed-row-tags">
-                  <span class="ats-tag">Ashby</span>
-                  <span class="age-badge age-warn" id="i18n-r2-age">48d open</span>
-                </div>
-              </li>
+                <tr data-kind="signal">
+                  <td class="col-role">Enterprise Account Executive (DACH)</td>
+                  <td class="col-profile" id="i18n-r2-meta">B2B SaaS, Munich</td>
+                  <td class="col-ats">Ashby</td>
+                  <td class="col-open"><span class="num" id="i18n-r2-age">48d</span></td>
+                </tr>
 
-              <li class="feed-row" data-kind="signal">
-                <div class="feed-row-main">
-                  <span class="feed-role">Head of FP&amp;A</span>
-                  <span class="feed-meta" id="i18n-r3-meta">Marketplace · Warsaw</span>
-                </div>
-                <div class="feed-row-tags">
-                  <span class="ats-tag">Personio</span>
-                  <span class="age-badge age-urgent" id="i18n-r3-age">82d open</span>
-                </div>
-              </li>
+                <tr data-kind="signal">
+                  <td class="col-role">Head of FP&amp;A</td>
+                  <td class="col-profile" id="i18n-r3-meta">Marketplace, Warsaw</td>
+                  <td class="col-ats">Personio</td>
+                  <td class="col-open"><span class="num open-long" id="i18n-r3-age">82d</span></td>
+                </tr>
 
-              <li class="feed-row is-filtered is-filtered-first" data-kind="filtered">
-                <div class="feed-row-main">
-                  <span class="feed-role" id="i18n-r4-role">Spontaneous Application / Talent Pool</span>
-                  <div class="feed-meta-line">
-                    <span class="feed-meta" id="i18n-r4-meta">Tech Corp · Zurich</span>
-                    <span class="filtered-chip" data-i18n-filtered-chip>Filtered</span>
-                  </div>
-                </div>
-                <div class="feed-row-tags">
-                  <span class="ats-tag">Traffit</span>
-                  <span class="age-badge age-noise" id="i18n-r4-age">210d · Noise</span>
-                </div>
-              </li>
+                <tr class="is-filtered" data-kind="filtered">
+                  <td class="col-role" id="i18n-r4-role">Spontaneous Application / Talent Pool</td>
+                  <td class="col-profile" id="i18n-r4-meta">Tech Corp, Zurich</td>
+                  <td class="col-ats">Traffit</td>
+                  <td class="col-open"><span class="num" id="i18n-r4-age">210d</span><span class="filtered-note" data-i18n-filtered-text>Filtered</span></td>
+                </tr>
 
-              <li class="feed-row is-filtered" data-kind="filtered">
-                <div class="feed-row-main">
-                  <span class="feed-role" id="i18n-r5-role">General Application / EMEA</span>
-                  <div class="feed-meta-line">
-                    <span class="feed-meta" id="i18n-r5-meta">SaaS Group · Vienna</span>
-                    <span class="filtered-chip" data-i18n-filtered-chip>Filtered</span>
-                  </div>
-                </div>
-                <div class="feed-row-tags">
-                  <span class="ats-tag">Lever</span>
-                  <span class="age-badge age-noise" id="i18n-r5-age">340d · Evergreen</span>
-                </div>
-              </li>
-            </ul>
-          </aside>
+                <tr class="is-filtered" data-kind="filtered">
+                  <td class="col-role" id="i18n-r5-role">General Application / EMEA</td>
+                  <td class="col-profile" id="i18n-r5-meta">SaaS Group, Vienna</td>
+                  <td class="col-ats">Lever</td>
+                  <td class="col-open"><span class="num" id="i18n-r5-age">340d</span><span class="filtered-note" data-i18n-filtered-text>Filtered</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Section 2: Coverage & Delivery + Sample Record Breakdown -->
-    <section class="spec-band" aria-labelledby="spec-heading">
+    <section class="spec-section" aria-labelledby="spec-heading">
       <div class="container">
         <div class="section-head">
           <p class="section-eyebrow" id="i18n-spec-eyebrow">Coverage &amp; Delivery</p>
@@ -1153,44 +994,46 @@
             </div>
           </dl>
 
-          <div class="record-card" aria-label="Sample record breakdown">
+          <div class="record-module" aria-label="Sample record breakdown">
             <div class="record-header">
               <span class="record-title" id="i18n-rec-title">Sample Record Breakdown</span>
-              <span class="record-tag">CSV / Notion</span>
+              <span class="record-format">CSV / Notion</span>
             </div>
 
-            <dl class="record-body">
-              <div class="record-row">
-                <dt class="record-key">role</dt>
-                <dd class="record-val">Head of FP&amp;A</dd>
-              </div>
-              <div class="record-row">
-                <dt class="record-key">days_open</dt>
-                <dd class="record-val val-highlight">82</dd>
-              </div>
-              <div class="record-row">
-                <dt class="record-key">company_active_roles</dt>
-                <dd class="record-val">14</dd>
-              </div>
-              <div class="record-row">
-                <dt class="record-key">ats_source</dt>
-                <dd class="record-val">personio</dd>
-              </div>
-              <div class="record-row">
-                <dt class="record-key">ghost_job_check</dt>
-                <dd class="record-val"><span class="val-pass" id="i18n-rec-pass">passed</span></dd>
-              </div>
-              <div class="record-row">
-                <dt class="record-key">direct_url</dt>
-                <dd class="record-val val-url" id="i18n-rec-url">[ATS career page]</dd>
-              </div>
-            </dl>
+            <table class="record-table">
+              <tbody>
+                <tr>
+                  <th scope="row">role</th>
+                  <td>Head of FP&amp;A</td>
+                </tr>
+                <tr>
+                  <th scope="row">days_open</th>
+                  <td class="num record-val-accent">82</td>
+                </tr>
+                <tr>
+                  <th scope="row">company_active_roles</th>
+                  <td class="num">14</td>
+                </tr>
+                <tr>
+                  <th scope="row">ats_source</th>
+                  <td>personio</td>
+                </tr>
+                <tr>
+                  <th scope="row">ghost_job_check</th>
+                  <td id="i18n-rec-pass">passed</td>
+                </tr>
+                <tr>
+                  <th scope="row">direct_url</th>
+                  <td class="record-val-muted" id="i18n-rec-url">[ATS career page]</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Bottom Dark CTA Band + Footer -->
+    <!-- Section 3: Clean Light Architectural Contact Band + Footer -->
     <section class="closing-section" aria-labelledby="cta-band-heading">
       <div class="container">
         <div class="cta-band">
@@ -1200,12 +1043,12 @@
           </div>
 
           <div class="cta-band-actions">
-            <a class="cta-light" data-i18n-cta href="mailto:piotr@openroles.software">Email piotr@openroles.software</a>
+            <a class="cta-primary" data-i18n-cta href="mailto:piotr@openroles.software">Email piotr@openroles.software</a>
 
-            <button type="button" class="cta-copy cta-copy-dark" data-copy-btn aria-label="Copy email address piotr@openroles.software">
+            <button type="button" class="cta-copy" data-copy-btn aria-label="Copy email address piotr@openroles.software">
               <svg class="icon-sm icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <rect x="5.5" y="5.5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.35"/>
-                <path d="M3.5 10.5H3a1.25 1.25 0 0 1-1.25-1.25V3A1.25 1.25 0 0 1 3 1.75h6.25A1.25 1.25 0 0 1 10.5 3v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                <rect x="5.5" y="5.5" width="8" height="8" rx="0.75" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
               </svg>
               <svg class="icon-sm icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1246,24 +1089,27 @@
             { val: "Daily", label: "ATS snapshot" }
           ],
           feed: {
-            title: "ATS Radar · Sample Feed",
-            anon: "Anonymized",
+            caption: "Sample feed · Anonymized",
             filterAll: "All (5)",
             filterSignals: "Signals (3)",
             filterFiltered: "Filtered (2)",
-            filteredChip: "Filtered",
-            r1Meta: "Series B FinTech · Berlin",
-            r1Age: "64d open",
-            r2Meta: "B2B SaaS · Munich",
-            r2Age: "48d open",
-            r3Meta: "Marketplace · Warsaw",
-            r3Age: "82d open",
+            thRole: "Role",
+            thProfile: "Profile",
+            thAts: "ATS",
+            thOpen: "Open",
+            filteredText: "Filtered",
+            r1Meta: "Series B FinTech, Berlin",
+            r1Age: "64d",
+            r2Meta: "B2B SaaS, Munich",
+            r2Age: "48d",
+            r3Meta: "Marketplace, Warsaw",
+            r3Age: "82d",
             r4Role: "Spontaneous Application / Talent Pool",
-            r4Meta: "Tech Corp · Zurich",
-            r4Age: "210d · Noise",
+            r4Meta: "Tech Corp, Zurich",
+            r4Age: "210d",
             r5Role: "General Application / EMEA",
-            r5Meta: "SaaS Group · Vienna",
-            r5Age: "340d · Evergreen"
+            r5Meta: "SaaS Group, Vienna",
+            r5Age: "340d"
           },
           spec: {
             eyebrow: "Coverage & Delivery",
@@ -1297,28 +1143,31 @@
           footerPrefix: "© 2026 OpenRoles · Twórca: Piotr Żuber · ",
           metrics: [
             { val: "500+", label: "monitorowanych firm" },
-            { val: "30–150 dni", label: "okno starzenia" },
+            { val: "30–150d", label: "okno starzenia" },
             { val: "Codziennie", label: "zrzut z ATS" }
           ],
           feed: {
-            title: "ATS Radar · Podgląd",
-            anon: "Zanonimizowane",
+            caption: "Przykładowy feed · Zanonimizowane",
             filterAll: "Wszystkie (5)",
             filterSignals: "Sygnały (3)",
             filterFiltered: "Odfiltrowane (2)",
-            filteredChip: "Odfiltrowano",
-            r1Meta: "Series B FinTech · Berlin",
-            r1Age: "64 dni",
-            r2Meta: "B2B SaaS · Monachium",
-            r2Age: "48 dni",
-            r3Meta: "Marketplace · Warszawa",
-            r3Age: "82 dni",
+            thRole: "Rola",
+            thProfile: "Profil",
+            thAts: "ATS",
+            thOpen: "Czas",
+            filteredText: "Odfiltrowano",
+            r1Meta: "Series B FinTech, Berlin",
+            r1Age: "64d",
+            r2Meta: "B2B SaaS, Monachium",
+            r2Age: "48d",
+            r3Meta: "Marketplace, Warszawa",
+            r3Age: "82d",
             r4Role: "Aplikacja spontaniczna / Talent Pool",
-            r4Meta: "Tech Corp · Zurych",
-            r4Age: "210 dni · Szum",
+            r4Meta: "Tech Corp, Zurych",
+            r4Age: "210d",
             r5Role: "Aplikacja ogólna / EMEA",
-            r5Meta: "SaaS Group · Wiedeń",
-            r5Age: "340 dni · Evergreen"
+            r5Meta: "SaaS Group, Wiedeń",
+            r5Age: "340d"
           },
           spec: {
             eyebrow: "Zakres i dostawa",
@@ -1356,24 +1205,27 @@
             { val: "Täglich", label: "ATS-Sync" }
           ],
           feed: {
-            title: "ATS Radar · Beispiel-Feed",
-            anon: "Anonymisiert",
+            caption: "Beispiel-Feed · Anonymisiert",
             filterAll: "Alle (5)",
             filterSignals: "Signale (3)",
             filterFiltered: "Gefiltert (2)",
-            filteredChip: "Gefiltert",
-            r1Meta: "Series B FinTech · Berlin",
-            r1Age: "64T offen",
-            r2Meta: "B2B SaaS · München",
-            r2Age: "48T offen",
-            r3Meta: "Marketplace · Warschau",
-            r3Age: "82T offen",
+            thRole: "Rolle",
+            thProfile: "Profil",
+            thAts: "ATS",
+            thOpen: "Offen",
+            filteredText: "Gefiltert",
+            r1Meta: "Series B FinTech, Berlin",
+            r1Age: "64T",
+            r2Meta: "B2B SaaS, München",
+            r2Age: "48T",
+            r3Meta: "Marketplace, Warschau",
+            r3Age: "82T",
             r4Role: "Initiativbewerbung / Talentpool",
-            r4Meta: "Tech Corp · Zürich",
-            r4Age: "210T · Rauschen",
+            r4Meta: "Tech Corp, Zürich",
+            r4Age: "210T",
             r5Role: "Allgemeine Bewerbung / EMEA",
-            r5Meta: "SaaS Group · Wien",
-            r5Age: "340T · Daueranzeige"
+            r5Meta: "SaaS Group, Wien",
+            r5Age: "340T"
           },
           spec: {
             eyebrow: "Abdeckung & Lieferung",
@@ -1412,12 +1264,15 @@
         m2Label: document.getElementById("i18n-m2-label"),
         m3Val: document.getElementById("i18n-m3-val"),
         m3Label: document.getElementById("i18n-m3-label"),
-        feedTitle: document.getElementById("i18n-feed-title"),
-        feedAnon: document.getElementById("i18n-feed-anon"),
+        feedCaption: document.getElementById("i18n-feed-caption"),
         fAll: document.getElementById("i18n-f-all"),
         fSignals: document.getElementById("i18n-f-signals"),
         fFiltered: document.getElementById("i18n-f-filtered"),
-        filteredChips: document.querySelectorAll("[data-i18n-filtered-chip]"),
+        thRole: document.getElementById("i18n-th-role"),
+        thProfile: document.getElementById("i18n-th-profile"),
+        thAts: document.getElementById("i18n-th-ats"),
+        thOpen: document.getElementById("i18n-th-open"),
+        filteredTexts: document.querySelectorAll("[data-i18n-filtered-text]"),
         r1Meta: document.getElementById("i18n-r1-meta"),
         r1Age: document.getElementById("i18n-r1-age"),
         r2Meta: document.getElementById("i18n-r2-meta"),
@@ -1430,8 +1285,8 @@
         r5Role: document.getElementById("i18n-r5-role"),
         r5Meta: document.getElementById("i18n-r5-meta"),
         r5Age: document.getElementById("i18n-r5-age"),
-        feedRows: document.querySelectorAll("#feed-list .feed-row"),
-        filterBtns: document.querySelectorAll(".filter-btn"),
+        feedRows: document.querySelectorAll("#feed-tbody tr"),
+        filterTabs: document.querySelectorAll(".filter-tab"),
         specEyebrow: document.getElementById("i18n-spec-eyebrow"),
         specTitle: document.getElementById("spec-heading"),
         mxKeys: [
@@ -1459,23 +1314,12 @@
       };
 
       function applyFilter(filter) {
-        els.filterBtns.forEach(function (btn) {
-          btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
+        els.filterTabs.forEach(function (tab) {
+          tab.setAttribute("aria-pressed", String(tab.dataset.filter === filter));
         });
-
-        let sawSignal = false;
-        let firstFilteredMarked = false;
-
         els.feedRows.forEach(function (row) {
-          const kind = row.dataset.kind;
-          const visible = filter === "all" || kind === filter;
+          const visible = filter === "all" || row.dataset.kind === filter;
           row.hidden = !visible;
-          row.classList.remove("is-filtered-first");
-          if (visible && kind === "signal") sawSignal = true;
-          if (visible && kind === "filtered" && sawSignal && !firstFilteredMarked) {
-            row.classList.add("is-filtered-first");
-            firstFilteredMarked = true;
-          }
         });
       }
 
@@ -1523,13 +1367,16 @@
         els.m3Val.textContent = dict.metrics[2].val;
         els.m3Label.textContent = dict.metrics[2].label;
 
-        els.feedTitle.textContent = dict.feed.title;
-        els.feedAnon.textContent = dict.feed.anon;
+        els.feedCaption.textContent = dict.feed.caption;
         els.fAll.textContent = dict.feed.filterAll;
         els.fSignals.textContent = dict.feed.filterSignals;
         els.fFiltered.textContent = dict.feed.filterFiltered;
-        els.filteredChips.forEach(function (chip) {
-          chip.textContent = dict.feed.filteredChip;
+        els.thRole.textContent = dict.feed.thRole;
+        els.thProfile.textContent = dict.feed.thProfile;
+        els.thAts.textContent = dict.feed.thAts;
+        els.thOpen.textContent = dict.feed.thOpen;
+        els.filteredTexts.forEach(function (el) {
+          el.textContent = dict.feed.filteredText;
         });
 
         els.r1Meta.textContent = dict.feed.r1Meta;
@@ -1614,9 +1461,9 @@
         });
       });
 
-      els.filterBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyFilter(btn.dataset.filter);
+      els.filterTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          applyFilter(tab.dataset.filter);
         });
       });
 
