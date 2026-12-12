@@ -10,16 +10,16 @@
   <meta property="og:url" content="https://openroles.software/">
   <meta property="og:title" content="OpenRoles — Hard-to-fill roles, tracked directly at the ATS source.">
   <meta property="og:description" content="Daily ATS snapshots across 140+ tech companies in Poland &amp; DACH. Anti-ghost-job filtering built for boutique recruitment agencies.">
-  <meta name="theme-color" content="#F8FAFC">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Cpath d='M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z' fill='%23F8FAFC'/%3E%3Crect x='17' y='14' width='6' height='4' fill='%233B82F6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#FAFAFA">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F172A'/%3E%3Cpath d='M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z' fill='%23FAFAFA'/%3E%3Crect x='17' y='14' width='6' height='4' fill='%233B82F6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-canvas: #F8FAFC;
+      --bg-canvas: #FAFAFA;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
+      --bg-subtle: #F4F4F5;
       --ink-primary: #0F172A;
       --ink-secondary: #475569;
       --ink-muted: #526071;
@@ -36,12 +36,11 @@
       --urgent-ink: #9A3412;
       --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --radius-sm: 4px;
-      --radius-md: 6px;
-      --radius-lg: 10px;
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.09);
-      --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --container-max: 1200px;
+      --radius-sm: 3px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+      --shadow-panel: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --container-max: 1180px;
     }
 
     *,
@@ -63,11 +62,7 @@
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
       background-color: var(--bg-canvas);
-      background-image: radial-gradient(rgba(148, 163, 184, 0.32) 1px, transparent 1px);
-      background-size: 24px 24px;
       color: var(--ink-primary);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -89,19 +84,12 @@
       outline-offset: 2px;
     }
 
-    .mono {
-      font-family: var(--font-mono);
-    }
-
     /* Page container */
     .page {
       width: 100%;
       max-width: var(--container-max);
       margin: 0 auto;
       padding: 0 28px;
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
     }
 
     /* Topbar */
@@ -110,7 +98,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 16px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -140,7 +128,6 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow-subtle);
       gap: 2px;
     }
 
@@ -174,63 +161,48 @@
 
     /* Main content */
     .main {
-      flex: 1 0 auto;
       display: flex;
       flex-direction: column;
-      padding: 36px 0 28px;
-      gap: 36px;
+      padding: 36px 0 36px;
+      gap: 40px;
     }
 
     /* Split Hero */
     .split-hero {
       display: grid;
       grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-      gap: 36px;
+      gap: 40px;
       align-items: start;
     }
 
     .hero-copy {
       display: flex;
       flex-direction: column;
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
-    .signal-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      align-self: flex-start;
-      margin: 0 0 14px;
-      padding: 4px 10px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
+    .signal-eyebrow {
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       font-weight: 500;
-      color: var(--ink-secondary);
-      box-shadow: var(--shadow-subtle);
-    }
-
-    .signal-square {
-      width: 6px;
-      height: 6px;
-      background-color: var(--accent);
-      flex-shrink: 0;
-      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
     }
 
     .headline {
       margin: 0 0 14px;
-      font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+      font-size: clamp(1.75rem, 2.75vw, 2.35rem);
       font-weight: 600;
-      line-height: 1.12;
+      line-height: 1.11;
       letter-spacing: -0.028em;
       color: var(--ink-primary);
       text-wrap: balance;
     }
 
     .subtitle {
-      margin: 0 0 20px;
+      margin: 0 0 22px;
       max-width: 58ch;
       font-size: 15px;
       font-weight: 400;
@@ -245,7 +217,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .cta-primary {
@@ -277,7 +249,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-width: 120px;
+      min-width: 118px;
       min-height: 42px;
       padding: 9px 14px;
       background-color: var(--bg-surface);
@@ -286,7 +258,6 @@
       font-weight: 500;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow-subtle);
       cursor: pointer;
       transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
       line-height: 1.3;
@@ -348,12 +319,12 @@
       line-height: 1.35;
     }
 
-    /* Sample Signal Feed Card */
+    /* Sample Signal Feed Panel */
     .feed-card {
       background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-panel);
       overflow: hidden;
     }
 
@@ -362,8 +333,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 16px;
-      background-color: #F8FAFC;
+      padding: 10px 16px;
+      background-color: #F4F5F7;
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -375,11 +346,10 @@
     }
 
     .live-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 999px;
       background-color: var(--live-dot);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
       flex-shrink: 0;
     }
 
@@ -419,7 +389,8 @@
       align-items: center;
       gap: 12px;
       padding: 13px 16px;
-      border-bottom: 1px solid #F1F5F9;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
     }
 
     .feed-row:last-child {
@@ -431,13 +402,6 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-    }
-
-    .feed-role-line {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
     }
 
     .feed-role {
@@ -502,49 +466,53 @@
       color: var(--urgent-ink);
     }
 
-    /* Filtered / Noise row */
+    /* Filtered / Noise row: clear visual cut-off */
     .feed-row.is-filtered {
-      background-color: #FAFBFC;
+      background-color: #EBEEF2;
+      border-top: 1px dashed #CBD5E1;
+      opacity: 0.52;
     }
 
     .feed-row.is-filtered .feed-role {
-      color: var(--ink-muted);
+      color: #475569;
       font-weight: 500;
       text-decoration: line-through;
-      text-decoration-color: #94A3B8;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: #334155;
     }
 
     .feed-row.is-filtered .feed-meta {
-      color: #64748B;
+      color: #475569;
     }
 
     .feed-row.is-filtered .ats-tag {
-      color: #64748B;
-      background-color: #F8FAFC;
+      color: #475569;
+      background-color: #E2E8F0;
+      border-color: #CBD5E1;
     }
 
     .filtered-chip {
       font-family: var(--font-mono);
       font-size: 10.5px;
-      font-weight: 500;
-      color: #64748B;
-      background-color: #F1F5F9;
-      border: 1px solid var(--border-hairline);
+      font-weight: 600;
+      color: #334155;
+      background-color: #E2E8F0;
+      border: 1px solid #CBD5E1;
       border-radius: var(--radius-sm);
       padding: 1px 6px;
       white-space: nowrap;
     }
 
     .age-noise {
-      background-color: #F1F5F9;
-      border-color: var(--border-hairline);
-      color: #64748B;
+      background-color: #E2E8F0;
+      border-color: #CBD5E1;
+      color: #334155;
       font-weight: 500;
     }
 
     .feed-footer {
       padding: 10px 16px;
-      background-color: #F8FAFC;
+      background-color: #F4F5F7;
       border-top: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
       font-size: 11.5px;
@@ -556,71 +524,57 @@
       flex-wrap: wrap;
     }
 
-    /* Bottom 3 Feature Cards */
-    .features {
+    /* Flat editorial 3-column strip (zero cards, zero shadows, zero icons) */
+    .pillars {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-hairline);
     }
 
-    .feature-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-subtle);
+    .pillar {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .feature-head {
+    .pillar-head {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: baseline;
+      gap: 9px;
     }
 
-    .feature-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: var(--radius-md);
-      background-color: #F8FAFC;
-      border: 1px solid var(--border-hairline);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
       flex-shrink: 0;
     }
 
-    .feature-icon svg {
-      width: 16px;
-      height: 16px;
-      display: block;
-    }
-
-    .feature-title {
+    .pillar-title {
       margin: 0;
       font-size: 14.5px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.35;
       letter-spacing: -0.015em;
       color: var(--ink-primary);
     }
 
-    .feature-body {
+    .pillar-body {
       margin: 0;
       font-size: 13.75px;
       font-weight: 400;
-      line-height: 1.54;
+      line-height: 1.56;
       color: var(--ink-secondary);
       overflow-wrap: break-word;
     }
 
-    /* Footer */
+    /* Footer — tightly bound to content, no giant void */
     .footer {
-      margin-top: auto;
-      padding: 14px 0 18px;
+      padding: 18px 0 32px;
       border-top: 1px solid var(--border-hairline);
       font-size: 12.5px;
       color: var(--ink-muted);
@@ -628,6 +582,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .footer-copy {
@@ -636,7 +591,7 @@
 
     .footer-email {
       text-decoration: none;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
       transition: color 120ms ease;
     }
 
@@ -658,37 +613,21 @@
       border: 0;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .main {
-        animation: pageReveal 240ms ease-out both;
-      }
-
-      @keyframes pageReveal {
-        from {
-          opacity: 0;
-          transform: translateY(5px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-    }
-
     /* Responsive breakpoints */
     @media (max-width: 1024px) {
       .split-hero {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 28px;
       }
 
       .hero-copy {
         padding-top: 0;
       }
 
-      .features {
+      .pillars {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 22px;
+        padding-top: 24px;
       }
     }
 
@@ -707,8 +646,8 @@
       }
 
       .main {
-        padding: 20px 0 20px;
-        gap: 22px;
+        padding: 24px 0 28px;
+        gap: 28px;
       }
 
       .headline {
@@ -766,8 +705,8 @@
         font-size: 11px;
       }
 
-      .feature-card {
-        padding: 16px;
+      .footer {
+        padding: 16px 0 24px;
       }
     }
   </style>
@@ -777,8 +716,8 @@
     <header class="topbar">
       <a class="brand" href="./" aria-label="OpenRoles">
         <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#0F172A"/>
-          <path d="M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z" fill="#F8FAFC"/>
+          <rect width="32" height="32" rx="4" fill="#0F172A"/>
+          <path d="M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z" fill="#FAFAFA"/>
           <rect x="17" y="14" width="6" height="4" fill="#3B82F6"/>
         </svg>
         <span>OpenRoles</span>
@@ -794,21 +733,18 @@
     <main class="main">
       <section class="split-hero" aria-labelledby="hero-heading">
         <div class="hero-copy">
-          <p class="signal-badge">
-            <span class="signal-square" aria-hidden="true"></span>
-            <span id="i18n-badge">Hiring Signal Intelligence · Poland &amp; DACH</span>
-          </p>
+          <p class="signal-eyebrow" id="i18n-badge">Hiring Signal Intelligence · Poland &amp; DACH</p>
 
           <h1 class="headline" id="hero-heading">Hard-to-fill roles, tracked directly at the ATS source.</h1>
 
           <p class="subtitle" id="i18n-subtitle">OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily. We surface engineering, B2B sales, and finance roles stuck open for 30+ days—filtering out dead ghost jobs and generic talent pools so boutique agencies see where hiring pain is real.</p>
 
           <div class="actions">
-            <a class="cta-primary" id="i18n-cta" href="mailto:piotr@openroles.software">Contact · piotr@openroles.software</a>
+            <a class="cta-primary" id="i18n-cta" href="mailto:piotr@openroles.software">Email piotr@openroles.software</a>
 
             <button type="button" class="cta-copy" id="copy-btn" aria-label="Copy email address piotr@openroles.software">
               <svg class="icon-sm icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <rect x="5.5" y="5.5" width="8" height="8" rx="1.25" stroke="currentColor" stroke-width="1.35"/>
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.35"/>
                 <path d="M3.5 10.5H3a1.25 1.25 0 0 1-1.25-1.25V3A1.25 1.25 0 0 1 3 1.75h6.25A1.25 1.25 0 0 1 10.5 3v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
               </svg>
               <svg class="icon-sm icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -847,9 +783,7 @@
           <ul class="feed-list">
             <li class="feed-row">
               <div class="feed-row-main">
-                <div class="feed-role-line">
-                  <span class="feed-role">Senior Backend Engineer (Go)</span>
-                </div>
+                <span class="feed-role">Senior Backend Engineer (Go)</span>
                 <span class="feed-meta" id="i18n-r1-meta">Series B FinTech · Berlin</span>
               </div>
               <div class="feed-row-tags">
@@ -860,9 +794,7 @@
 
             <li class="feed-row">
               <div class="feed-row-main">
-                <div class="feed-role-line">
-                  <span class="feed-role">Enterprise Account Executive (DACH)</span>
-                </div>
+                <span class="feed-role">Enterprise Account Executive (DACH)</span>
                 <span class="feed-meta" id="i18n-r2-meta">B2B SaaS · Munich</span>
               </div>
               <div class="feed-row-tags">
@@ -873,9 +805,7 @@
 
             <li class="feed-row">
               <div class="feed-row-main">
-                <div class="feed-role-line">
-                  <span class="feed-role">Head of FP&amp;A</span>
-                </div>
+                <span class="feed-role">Head of FP&amp;A</span>
                 <span class="feed-meta" id="i18n-r3-meta">Marketplace · Warsaw</span>
               </div>
               <div class="feed-row-tags">
@@ -886,9 +816,7 @@
 
             <li class="feed-row is-filtered">
               <div class="feed-row-main">
-                <div class="feed-role-line">
-                  <span class="feed-role" id="i18n-r4-role">Spontaneous Application / Talent Pool</span>
-                </div>
+                <span class="feed-role" id="i18n-r4-role">Spontaneous Application / Talent Pool</span>
                 <div class="feed-meta-line">
                   <span class="feed-meta" id="i18n-r4-meta">Tech Corp · Zurich</span>
                   <span class="filtered-chip" id="i18n-r4-chip">Filtered</span>
@@ -907,49 +835,35 @@
         </aside>
       </section>
 
-      <section class="features" aria-label="Product capabilities">
-        <article class="feature-card">
-          <div class="feature-head">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none">
-                <path d="M2.5 10.5h3.25l2-5.25 3.5 9.5 2.25-4.25h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <h2 class="feature-title" id="i18n-p1-title">Direct ATS snapshots</h2>
+      <section class="pillars" aria-label="Product capabilities">
+        <article class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <h2 class="pillar-title" id="i18n-p1-title">Direct ATS snapshots</h2>
           </div>
-          <p class="feature-body" id="i18n-p1-body">Daily checks straight from Greenhouse, Ashby, Personio, and Traffit—no job board lag.</p>
+          <p class="pillar-body" id="i18n-p1-body">Daily checks straight from Greenhouse, Ashby, Personio, and Traffit—no job board lag.</p>
         </article>
 
-        <article class="feature-card">
-          <div class="feature-head">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none">
-                <path d="M3.25 4.75h13.5L11.5 10.5v4.25l-3 1.5V10.5L3.25 4.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <h2 class="feature-title" id="i18n-p2-title">Anti-ghost-job filtering</h2>
+        <article class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <h2 class="pillar-title" id="i18n-p2-title">Anti-ghost-job filtering</h2>
           </div>
-          <p class="feature-body" id="i18n-p2-body">Separating genuinely stalled searches (30–150 days) from evergreen listings and abandoned posts.</p>
+          <p class="pillar-body" id="i18n-p2-body">Separating genuinely stalled searches (30–150 days) from evergreen listings and abandoned posts.</p>
         </article>
 
-        <article class="feature-card">
-          <div class="feature-head">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none">
-                <circle cx="10" cy="10" r="6.25" stroke="currentColor" stroke-width="1.5"/>
-                <circle cx="10" cy="10" r="2.25" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M10 2.25v2.25M10 15.5v2.25M2.25 10H4.5M15.5 10h2.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <h2 class="feature-title" id="i18n-p3-title">Built for boutique agencies</h2>
+        <article class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <h2 class="pillar-title" id="i18n-p3-title">Built for boutique agencies</h2>
           </div>
-          <p class="feature-body" id="i18n-p3-body">Concise hiring context (days open, team, active role count) ready for focused outreach.</p>
+          <p class="pillar-body" id="i18n-p3-body">Concise hiring context (days open, team, active role count) ready for focused outreach.</p>
         </article>
       </section>
     </main>
 
     <footer class="footer">
-      <p class="footer-copy">© 2026 OpenRoles · <a class="footer-email" href="mailto:piotr@openroles.software">piotr@openroles.software</a></p>
+      <p class="footer-copy"><span id="i18n-footer-prefix">© 2026 OpenRoles · Built by Piotr Żuber · </span><a class="footer-email" href="mailto:piotr@openroles.software">piotr@openroles.software</a></p>
     </footer>
   </div>
 
@@ -964,10 +878,11 @@
           badge: "Hiring Signal Intelligence · Poland & DACH",
           headline: "Hard-to-fill roles, tracked directly at the ATS source.",
           subtitle: "OpenRoles monitors public ATS boards across 140+ tech companies in Poland and the DACH region daily. We surface engineering, B2B sales, and finance roles stuck open for 30+ days—filtering out dead ghost jobs and generic talent pools so boutique agencies see where hiring pain is real.",
-          cta: "Contact · piotr@openroles.software",
+          cta: "Email piotr@openroles.software",
           copyIdle: "Copy",
           copyDone: "Copied",
           copyAria: "Copy email address piotr@openroles.software",
+          footerPrefix: "© 2026 OpenRoles · Built by Piotr Żuber · ",
           metrics: [
             { val: "140+", label: "monitored companies" },
             { val: "30–150d", label: "target open window" },
@@ -1009,10 +924,11 @@
           badge: "Hiring Signal Intelligence · Polska i DACH",
           headline: "Trudne do zamknięcia rekrutacje, śledzone u źródła w ATS.",
           subtitle: "OpenRoles codziennie monitoruje publiczne tablice ATS ponad 140 firm technologicznych w Polsce i regionie DACH. Wyłapujemy role w engineeringu, sprzedaży B2B i finansach otwarte od ponad 30 dni — odfiltrowując martwe ghost jobs i ogólne bazy CV, żeby butikowe agencje widziały realny ból rekrutacyjny.",
-          cta: "Kontakt · piotr@openroles.software",
+          cta: "Napisz: piotr@openroles.software",
           copyIdle: "Kopiuj",
           copyDone: "Skopiowano",
           copyAria: "Skopiuj adres e-mail piotr@openroles.software",
+          footerPrefix: "© 2026 OpenRoles · Twórca: Piotr Żuber · ",
           metrics: [
             { val: "140+", label: "monitorowanych firm" },
             { val: "30–150 dni", label: "okno starzenia" },
@@ -1054,10 +970,11 @@
           badge: "Hiring Signal Intelligence · Polen & DACH",
           headline: "Schwer zu besetzende Rollen – direkt an der ATS-Quelle erkannt.",
           subtitle: "OpenRoles überwacht täglich öffentliche ATS-Karriereseiten von über 140 Tech-Unternehmen in Polen und der DACH-Region. Wir identifizieren Positionen in Engineering, B2B Sales und Finance, die seit über 30 Tagen offen sind – bereinigt um Ghost Jobs und allgemeine Talentpools, damit Boutique-Personalberatungen echten Besetzungsdruck sofort erkennen.",
-          cta: "Kontakt · piotr@openroles.software",
+          cta: "E-Mail: piotr@openroles.software",
           copyIdle: "Kopieren",
           copyDone: "Kopiert",
           copyAria: "E-Mail-Adresse piotr@openroles.software kopieren",
+          footerPrefix: "© 2026 OpenRoles · Entwickelt von Piotr Żuber · ",
           metrics: [
             { val: "140+", label: "überwachte Firmen" },
             { val: "30–150T", label: "Ziel-Laufzeit" },
@@ -1104,6 +1021,7 @@
         headline: document.getElementById("hero-heading"),
         subtitle: document.getElementById("i18n-subtitle"),
         cta: document.getElementById("i18n-cta"),
+        footerPrefix: document.getElementById("i18n-footer-prefix"),
         m1Val: document.getElementById("i18n-m1-val"),
         m1Label: document.getElementById("i18n-m1-label"),
         m2Val: document.getElementById("i18n-m2-val"),
@@ -1161,6 +1079,7 @@
         els.headline.textContent = dict.headline;
         els.subtitle.textContent = dict.subtitle;
         els.cta.textContent = dict.cta;
+        els.footerPrefix.textContent = dict.footerPrefix;
         els.copyBtn.setAttribute("aria-label", dict.copyAria);
 
         els.m1Val.textContent = dict.metrics[0].val;
