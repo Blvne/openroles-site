@@ -11,7 +11,7 @@
   <meta property="og:title" content="OpenRoles — Hard-to-fill roles, tracked directly at the ATS source.">
   <meta property="og:description" content="Daily ATS snapshots across 500+ tech companies in Poland &amp; DACH. Anti-ghost-job filtering built for boutique recruitment agencies.">
   <meta name="theme-color" content="#F7F6F2">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23141413'/%3E%3Cpath d='M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z' fill='%23F7F6F2'/%3E%3Crect x='17' y='14' width='6' height='4' fill='%239A3412'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23141413'/%3E%3Cpath d='M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z' fill='%23F7F6F2'/%3E%3Crect x='17' y='14' width='6' height='4' fill='%238A877F'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -26,7 +26,6 @@
       --border-hairline: #E2DFD7;
       --border-strong: #C9C5BA;
       --accent: #9A3412;
-      --accent-hover: #7C2D12;
       --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -68,7 +67,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--ink-primary);
       outline-offset: 2px;
     }
 
@@ -158,8 +157,8 @@
 
     .split-hero {
       display: grid;
-      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 40px;
       align-items: start;
     }
 
@@ -228,16 +227,15 @@
     }
 
     .cta-primary:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
+      background-color: #2E2D2A;
+      border-color: #2E2D2A;
     }
 
     .cta-copy {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-width: 114px;
+      min-width: 108px;
       min-height: 40px;
       padding: 8px 14px;
       background-color: var(--bg-surface);
@@ -247,7 +245,7 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       cursor: pointer;
-      transition: border-color 140ms ease, color 140ms ease;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
       line-height: 1.3;
     }
 
@@ -256,24 +254,9 @@
     }
 
     .cta-copy.is-copied {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .icon-sm {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .cta-copy .icon-check,
-    .cta-copy.is-copied .icon-copy {
-      display: none;
-    }
-
-    .cta-copy.is-copied .icon-check {
-      display: block;
+      border-color: var(--ink-primary);
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
     }
 
     /* Compact metrics strip */
@@ -425,12 +408,12 @@
       font-size: 13px;
     }
 
-    .open-long {
+    .open-signal {
       color: var(--accent);
       font-weight: 500;
     }
 
-    /* Filtered rows: muted ink + subtle strikethrough on role + plain Filtered text */
+    /* Filtered rows: muted ink + subtle strikethrough on role + plain reason text */
     .signal-table tbody tr.is-filtered td {
       color: var(--ink-filtered);
     }
@@ -442,11 +425,10 @@
       text-decoration-color: var(--ink-filtered);
     }
 
-    .filtered-note {
+    .filtered-reason {
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--ink-filtered);
-      margin-left: 6px;
     }
 
     /* Section 2: Coverage & Delivery + Sample Record Breakdown */
@@ -844,7 +826,7 @@
           <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <rect width="32" height="32" rx="2" fill="#141413"/>
             <path d="M9 9h14v5h-3v-2H12v8h8v-2h3v5H9V9z" fill="#F7F6F2"/>
-            <rect x="17" y="14" width="6" height="4" fill="#9A3412"/>
+            <rect x="17" y="14" width="6" height="4" fill="#8A877F"/>
           </svg>
           <span>OpenRoles</span>
         </a>
@@ -874,13 +856,6 @@
               <a class="cta-primary" data-i18n-cta href="mailto:piotr@openroles.software">Email piotr@openroles.software</a>
 
               <button type="button" class="cta-copy" data-copy-btn aria-label="Copy email address piotr@openroles.software">
-                <svg class="icon-sm icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <rect x="5.5" y="5.5" width="8" height="8" rx="0.75" stroke="currentColor" stroke-width="1.35"/>
-                  <path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                </svg>
-                <svg class="icon-sm icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
                 <span data-copy-label>Copy</span>
               </button>
             </div>
@@ -908,7 +883,7 @@
                 <button type="button" class="filter-tab" data-filter="signal" aria-pressed="false" id="i18n-f-signals">Signals (3)</button>
                 <button type="button" class="filter-tab" data-filter="filtered" aria-pressed="false" id="i18n-f-filtered">Filtered (2)</button>
               </div>
-              <span class="feed-caption" id="i18n-feed-caption">Sample feed · Anonymized</span>
+              <span class="feed-caption" id="i18n-feed-caption">Anonymized sample</span>
             </div>
 
             <table class="signal-table">
@@ -925,35 +900,35 @@
                   <td class="col-role">Senior Backend Engineer (Go)</td>
                   <td class="col-profile" id="i18n-r1-meta">Series B FinTech, Berlin</td>
                   <td class="col-ats">Greenhouse</td>
-                  <td class="col-open"><span class="num open-long" id="i18n-r1-age">64d</span></td>
+                  <td class="col-open"><span class="num open-signal" id="i18n-r1-age">64d</span></td>
                 </tr>
 
                 <tr data-kind="signal">
                   <td class="col-role">Enterprise Account Executive (DACH)</td>
                   <td class="col-profile" id="i18n-r2-meta">B2B SaaS, Munich</td>
                   <td class="col-ats">Ashby</td>
-                  <td class="col-open"><span class="num" id="i18n-r2-age">48d</span></td>
+                  <td class="col-open"><span class="num open-signal" id="i18n-r2-age">48d</span></td>
                 </tr>
 
                 <tr data-kind="signal">
                   <td class="col-role">Head of FP&amp;A</td>
                   <td class="col-profile" id="i18n-r3-meta">Marketplace, Warsaw</td>
                   <td class="col-ats">Personio</td>
-                  <td class="col-open"><span class="num open-long" id="i18n-r3-age">82d</span></td>
+                  <td class="col-open"><span class="num open-signal" id="i18n-r3-age">82d</span></td>
                 </tr>
 
                 <tr class="is-filtered" data-kind="filtered">
                   <td class="col-role" id="i18n-r4-role">Spontaneous Application / Talent Pool</td>
                   <td class="col-profile" id="i18n-r4-meta">Tech Corp, Zurich</td>
                   <td class="col-ats">Traffit</td>
-                  <td class="col-open"><span class="num" id="i18n-r4-age">210d</span><span class="filtered-note" data-i18n-filtered-text>Filtered</span></td>
+                  <td class="col-open"><span class="num" id="i18n-r4-age">210d</span><span class="filtered-reason" id="i18n-r4-reason"> · Noise</span></td>
                 </tr>
 
                 <tr class="is-filtered" data-kind="filtered">
                   <td class="col-role" id="i18n-r5-role">General Application / EMEA</td>
                   <td class="col-profile" id="i18n-r5-meta">SaaS Group, Vienna</td>
                   <td class="col-ats">Lever</td>
-                  <td class="col-open"><span class="num" id="i18n-r5-age">340d</span><span class="filtered-note" data-i18n-filtered-text>Filtered</span></td>
+                  <td class="col-open"><span class="num" id="i18n-r5-age">340d</span><span class="filtered-reason" id="i18n-r5-reason"> · Evergreen</span></td>
                 </tr>
               </tbody>
             </table>
@@ -1046,13 +1021,6 @@
             <a class="cta-primary" data-i18n-cta href="mailto:piotr@openroles.software">Email piotr@openroles.software</a>
 
             <button type="button" class="cta-copy" data-copy-btn aria-label="Copy email address piotr@openroles.software">
-              <svg class="icon-sm icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <rect x="5.5" y="5.5" width="8" height="8" rx="0.75" stroke="currentColor" stroke-width="1.35"/>
-                <path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-              </svg>
-              <svg class="icon-sm icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
               <span data-copy-label>Copy</span>
             </button>
           </div>
@@ -1089,7 +1057,7 @@
             { val: "Daily", label: "ATS snapshot" }
           ],
           feed: {
-            caption: "Sample feed · Anonymized",
+            caption: "Anonymized sample",
             filterAll: "All (5)",
             filterSignals: "Signals (3)",
             filterFiltered: "Filtered (2)",
@@ -1097,7 +1065,6 @@
             thProfile: "Profile",
             thAts: "ATS",
             thOpen: "Open",
-            filteredText: "Filtered",
             r1Meta: "Series B FinTech, Berlin",
             r1Age: "64d",
             r2Meta: "B2B SaaS, Munich",
@@ -1107,9 +1074,11 @@
             r4Role: "Spontaneous Application / Talent Pool",
             r4Meta: "Tech Corp, Zurich",
             r4Age: "210d",
+            r4Reason: " · Noise",
             r5Role: "General Application / EMEA",
             r5Meta: "SaaS Group, Vienna",
-            r5Age: "340d"
+            r5Age: "340d",
+            r5Reason: " · Evergreen"
           },
           spec: {
             eyebrow: "Coverage & Delivery",
@@ -1147,7 +1116,7 @@
             { val: "Codziennie", label: "zrzut z ATS" }
           ],
           feed: {
-            caption: "Przykładowy feed · Zanonimizowane",
+            caption: "Zanonimizowana próbka",
             filterAll: "Wszystkie (5)",
             filterSignals: "Sygnały (3)",
             filterFiltered: "Odfiltrowane (2)",
@@ -1155,7 +1124,6 @@
             thProfile: "Profil",
             thAts: "ATS",
             thOpen: "Czas",
-            filteredText: "Odfiltrowano",
             r1Meta: "Series B FinTech, Berlin",
             r1Age: "64d",
             r2Meta: "B2B SaaS, Monachium",
@@ -1165,9 +1133,11 @@
             r4Role: "Aplikacja spontaniczna / Talent Pool",
             r4Meta: "Tech Corp, Zurych",
             r4Age: "210d",
+            r4Reason: " · Szum",
             r5Role: "Aplikacja ogólna / EMEA",
             r5Meta: "SaaS Group, Wiedeń",
-            r5Age: "340d"
+            r5Age: "340d",
+            r5Reason: " · Evergreen"
           },
           spec: {
             eyebrow: "Zakres i dostawa",
@@ -1205,7 +1175,7 @@
             { val: "Täglich", label: "ATS-Sync" }
           ],
           feed: {
-            caption: "Beispiel-Feed · Anonymisiert",
+            caption: "Anonymisiertes Beispiel",
             filterAll: "Alle (5)",
             filterSignals: "Signale (3)",
             filterFiltered: "Gefiltert (2)",
@@ -1213,7 +1183,6 @@
             thProfile: "Profil",
             thAts: "ATS",
             thOpen: "Offen",
-            filteredText: "Gefiltert",
             r1Meta: "Series B FinTech, Berlin",
             r1Age: "64T",
             r2Meta: "B2B SaaS, München",
@@ -1223,9 +1192,11 @@
             r4Role: "Initiativbewerbung / Talentpool",
             r4Meta: "Tech Corp, Zürich",
             r4Age: "210T",
+            r4Reason: " · Rauschen",
             r5Role: "Allgemeine Bewerbung / EMEA",
             r5Meta: "SaaS Group, Wien",
-            r5Age: "340T"
+            r5Age: "340T",
+            r5Reason: " · Daueranzeige"
           },
           spec: {
             eyebrow: "Abdeckung & Lieferung",
@@ -1272,7 +1243,6 @@
         thProfile: document.getElementById("i18n-th-profile"),
         thAts: document.getElementById("i18n-th-ats"),
         thOpen: document.getElementById("i18n-th-open"),
-        filteredTexts: document.querySelectorAll("[data-i18n-filtered-text]"),
         r1Meta: document.getElementById("i18n-r1-meta"),
         r1Age: document.getElementById("i18n-r1-age"),
         r2Meta: document.getElementById("i18n-r2-meta"),
@@ -1282,9 +1252,11 @@
         r4Role: document.getElementById("i18n-r4-role"),
         r4Meta: document.getElementById("i18n-r4-meta"),
         r4Age: document.getElementById("i18n-r4-age"),
+        r4Reason: document.getElementById("i18n-r4-reason"),
         r5Role: document.getElementById("i18n-r5-role"),
         r5Meta: document.getElementById("i18n-r5-meta"),
         r5Age: document.getElementById("i18n-r5-age"),
+        r5Reason: document.getElementById("i18n-r5-reason"),
         feedRows: document.querySelectorAll("#feed-tbody tr"),
         filterTabs: document.querySelectorAll(".filter-tab"),
         specEyebrow: document.getElementById("i18n-spec-eyebrow"),
@@ -1375,9 +1347,6 @@
         els.thProfile.textContent = dict.feed.thProfile;
         els.thAts.textContent = dict.feed.thAts;
         els.thOpen.textContent = dict.feed.thOpen;
-        els.filteredTexts.forEach(function (el) {
-          el.textContent = dict.feed.filteredText;
-        });
 
         els.r1Meta.textContent = dict.feed.r1Meta;
         els.r1Age.textContent = dict.feed.r1Age;
@@ -1388,9 +1357,11 @@
         els.r4Role.textContent = dict.feed.r4Role;
         els.r4Meta.textContent = dict.feed.r4Meta;
         els.r4Age.textContent = dict.feed.r4Age;
+        els.r4Reason.textContent = dict.feed.r4Reason;
         els.r5Role.textContent = dict.feed.r5Role;
         els.r5Meta.textContent = dict.feed.r5Meta;
         els.r5Age.textContent = dict.feed.r5Age;
+        els.r5Reason.textContent = dict.feed.r5Reason;
 
         els.specEyebrow.textContent = dict.spec.eyebrow;
         els.specTitle.textContent = dict.spec.title;
